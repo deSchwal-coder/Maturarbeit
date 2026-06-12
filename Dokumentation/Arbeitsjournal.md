@@ -1,4 +1,170 @@
 # Arbeitsjournal
-| Datum      | Zeit  | Quellen |
-| -----      |-----  | ------- |
-| 17.05.26   | 50min |         |
+
+*Alle Einträge in diesem Journal bis 10. Juni 2026, wo die Fachschaftsmodule stattgefunden haben, wurden ursprünglich in OneNote erfasst und in diese Datei kopiert.*
+
+
+## 17.05.26
+
+### Zeit: 
+
+50 min
+
+### Quellen:
+
+- [Three-dimensional linear transformations | Chapter 5, Essence of linear algebra](https://youtu.be/rHLEWRxRGiM?si=CITk2kvXWxhm-vZL)
+- [Euler Angles Explained | Numerical Methods with Python 7](https://youtu.be/2Cwa6hfn2K0?si=aRMGIGVI2qInTf7T)
+- [Principal Rotations for Euler Angles | Numerical Methods with Python 6](https://youtu.be/gzliGOj9P7w?si=tEaF6CugEJR2-Bx5)
+
+### Was habe ich gemacht / Notitzen:
+
+**Zu Rotationsmatrizen und Eulerwinkel recherchiert:**
+- Basisvektoren im 3D-Raum
+- 3x3 Matrizen = lineare Transformation im 3D-Raum
+- Wie kann man die Lage von Koordinatensystemen durch 3 Eulerwinkel beschreiben (Drehung um die drei Achsen)?
+- Beispiel mit Flugzeug (Roll-Nick-Gier-Winkel)
+- Zusammenhang mit Matrizen
+
+
+## 19.05.26
+
+### Zeit: 
+
+30 min
+
+### Quellen:
+
+- [Visualizing the 4d numbers Quaternions](https://www.youtube.com/watch?v=d4EgbgTm0Bg)
+
+### Was habe ich gemacht / Notitzen:
+
+**Einleitungsvideo zu Quaternionen angeschaut:**
+- Zusammenhang zwischen Quaternionen und komplexen Zahlen ("2D"-Zahlen/zwei Komponenten)
+- Multiplikation von komplexen Zahlen in der komplexen Zahlenebene = Skalierung + Drehung (Multiplikation mit i = Drehung um 90°)
+- Erweiterung auf Quaternionen: 4 Komponenten (3 imaginäre + 1 reale) → Rotationen im 4D-Raum auf 3D-Raum projizieren
+
+
+## 25.05.26
+
+### Zeit: 
+
+20 min
+
+### Quellen:
+
+- [Visualizing Quaternions: An explorable video series](https://eater.net/quaternions)
+
+### Was habe ich gemacht / Notitzen:
+
+**Simulation zu Quaternionenmultiplikation und stereografische Projektionen ausprobiert (Intuition aufgebaut):**
+- Wie kann man vierdimensionale Quaternionen im dreidimensionalen Raum visualisieren? → projizieren!
+- stereographische Projektion → Projektion eines Kreises auf eine Linie, einer Kugel auf eine Ebene oder einer 4D-Kugel auf den dreidimensionalen Raum
+- Wichtig: Bei einer stereografischen Projektion einer vierdimensionalen Kugel werden nur die Einheitsquaternionen (also die Quaternionen, die auf der Kugel liegen) auf den 3D-Raum projiziert.
+- Wie Multiplikation mit komplexen Einheitswuzeln (komplexen Zahlen mit Betrag 1) analog zu einer Rotation eines Kreises ist, so stellt man sich Multiplikation mit Einheitsquaternionen als eine Rotation einer Kugel im vierdimensionalen Raum vor.
+
+
+## 3.6.26
+
+### Zeit: 
+
+20 min
+
+### Quellen:
+
+- Obsidian Software
+
+### Was habe ich gemacht / Notitzen:
+
+Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronisch festzuhalten (momentan schreibe ich noch alle Notizen auf Papier)
+
+
+## 6.6.26
+
+### Zeit: 
+
+60 min
+
+### Quellen:
+
+- [Visualizing Quaternions: An explorable video series](https://eater.net/quaternions)
+- [How quaternions produce 3D rotation
+](https://www.youtube.com/watch?v=jTgdKoQv738&list=WL&index=2)
+
+### Was habe ich gemacht / Notitzen:
+
+**Wie Quaternionen Rotationen im dreidimensionalen Raum darstellen:**
+- Links- und Rechtsmultiplikation mit i, j und k in der stereographischen Projektion dargestellt
+- Neue Begriffe: Vektorteil (=Imaginärteil), reine Quaternion (Realteil=0), konjugierte Quaternion (Imaginärteil * -1)
+- alternative Schreibweise für Quaternionen: $$cos(θ) + sin(θ)\cdot(bi+cj+dk)$$ (Realteil = $cos(θ)$, Imaginärteil = $sin(θ)\cdot(bi+cj+dk)$)
+- Linksmultiplikation mit einer Quaternion q, gefolgt mit einer Rechtsmultiplikation der konjugierten Quaternion von q, ist analog zu einer Drehung um q.
+
+
+## 9.6.26
+
+### Zeit: 
+
+60 min
+
+### Quellen:
+
+- [Visualizing Quaternions: An explorable video series](https://eater.net/quaternions)
+- [How quaternions produce 3D rotation
+](https://www.youtube.com/watch?v=jTgdKoQv738&list=WL&index=2)
+
+### Was habe ich gemacht / Notitzen:
+
+**Fortsetzung vom letzten Mal (Unklarheiten angeschaut):**
+- Notizen vervollständigt
+
+
+## 10.6.26
+
+### Zeit: 
+
+8:40 bis 12:20 (4 Lektionen)
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+**Fachschaftsmodule:**
+- **Arbeiten planen, organisieren und versionieren mit git:**
+    - Zeitplanung mit einem Kalender &rarr; Google Kalender verwendet
+    - Maturarbeitsordner in VS Code geöffnet
+    - Markdown-Dateien in VS Code erstellt
+    - GitHub eingerichtet (Git installiert, Konto erstellt, SSH-Schlüssel, konfigurieren, Repository angelegt, .gitignore erstellen, erster Commit)
+    - Entschluss: Arbeitsdokumentation in einer Markdown-Datei weiterführen
+- **Textverarbeitung mit LaTeX:**
+    - Vorteil von LaTeX gegenüber Word: komplizierter, aber flexibler
+    - verschiedene Formatierungsmöglichkeiten angeschaut (für Textformate, Formel und Bilder)
+
+
+## Datum
+
+### Zeit: 
+
+...
+
+### Quellen:
+
+- ...
+
+### Was habe ich gemacht / Notitzen:
+
+...
+
+
+## Datum
+
+### Zeit: 
+
+...
+
+### Quellen:
+
+- ...
+
+### Was habe ich gemacht / Notitzen:
+
+...
