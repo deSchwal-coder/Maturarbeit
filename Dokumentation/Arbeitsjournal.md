@@ -1,13 +1,11 @@
 # Arbeitsjournal
 
-*Alle Einträge in diesem Journal bis 10. Juni 2026, wo die Fachschaftsmodule stattgefunden haben, wurden ursprünglich in OneNote erfasst und in diese Datei kopiert.*
+*Alle Einträge in diesem Journal bis zum 10. Juni 2026, wo die Fachschaftsmodule stattgefunden haben, wurden ursprünglich in OneNote erfasst und in diese Datei kopiert.*
 
 
 ## 17.05.26
 
-### Zeit: 
-
-50 min
+`Zeit: 50 min` 
 
 ### Quellen:
 
@@ -27,9 +25,7 @@
 
 ## 19.05.26
 
-### Zeit: 
-
-30 min
+`Zeit: 30 min` 
 
 ### Quellen:
 
@@ -45,9 +41,7 @@
 
 ## 25.05.26
 
-### Zeit: 
-
-20 min
+`Zeit: 20 min` 
 
 ### Quellen:
 
@@ -64,9 +58,7 @@
 
 ## 3.6.26
 
-### Zeit: 
-
-20 min
+`Zeit: 20 min` 
 
 ### Quellen:
 
@@ -79,9 +71,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## 6.6.26
 
-### Zeit: 
-
-60 min
+`Zeit: 60 min` 
 
 ### Quellen:
 
@@ -100,9 +90,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## 9.6.26
 
-### Zeit: 
-
-60 min
+`Zeit: 60 min` 
 
 ### Quellen:
 
@@ -118,9 +106,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## 10.6.26
 
-### Zeit: 
-
-8:40 bis 12:20 (4 Lektionen)
+`Zeit: 8:40 bis 12:20 (4 Lektionen)`  
 
 ### Quellen:
 
@@ -142,9 +128,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## Datum
 
-### Zeit: 
-
-...
+`Zeit: ...`
 
 ### Quellen:
 
@@ -157,9 +141,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## Datum
 
-### Zeit: 
-
-...
+`Zeit: ...`
 
 ### Quellen:
 

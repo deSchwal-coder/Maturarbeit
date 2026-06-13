@@ -1,14 +1,15 @@
 # Maturitätsarbeit
 ## Autor
-**Prajwal Joshi** 2026
+**Prajwal Joshi**, 2026
 
 Betreut durch **Michael Anderegg**
 
 ## Thema
-Erstellung eines **eigenen 3D-Engines** in Python. Die Berechnugnen von 
+**3D-Graifken**, also die Darstellungen von Objekten und Szenen im dreidimensionalen Raum, sind in der heutigen Zeit allgegenwäritg, sei es in Form von Bildern, Videos oder Spielen.<br>
+Doch wie der Realismus hinter diesen erst ermöglicht wird, basiert auf **Überlegungen und Berechnungen in der Mathematik**.
 
 ## Ordnerstruktur
-- `Theorie`: die Mathematik dahinter
-- `Dokuementation`: 
+- `Theorie`: alle theorietische Grundlagen
+- `Dokuementation`: Dokumentation meines Arbetisprozesses 
 - `Zeitplan`: 
-- ``
+- `Code`: 
