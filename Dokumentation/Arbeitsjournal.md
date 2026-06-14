@@ -95,8 +95,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 ### Quellen:
 
 - [Visualizing Quaternions: An explorable video series](https://eater.net/quaternions)
-- [How quaternions produce 3D rotation
-](https://www.youtube.com/watch?v=jTgdKoQv738&list=WL&index=2)
+- [How quaternions produce 3D rotation](https://www.youtube.com/watch?v=jTgdKoQv738&list=WL&index=2)
 
 ### Was habe ich gemacht / Notitzen:
 
@@ -124,6 +123,24 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - **Textverarbeitung mit LaTeX:**
     - Vorteil von LaTeX gegenüber Word: komplizierter, aber flexibler
     - verschiedene Formatierungsmöglichkeiten angeschaut (für Textformate, Formel und Bilder)
+
+
+## 14.06.2026
+
+`Zeit: 30 min`
+
+### Quellen:
+
+-[ The Easiest Way to Setup Obsidian Git (4 Minutes)](https://www.youtube.com/watch?v=5YZz38U20ws)
+
+### Was habe ich gemacht / Notitzen:
+
+**Obsidian Git eingestellt:**
+- Dateien im Maturarbeitsrepository kann ich jetzt in Obsidian bearbeiten.
+- erlaubt kostenloses Syncing
+
+**Abschnitt "Thema" von readme erweitert:**
+- Ziel und Rahmenbedingungen des Projekts angegeben
 
 
 ## Datum

@@ -5,11 +5,19 @@
 Betreut durch **Michael Anderegg**
 
 ## Thema
-**3D-Graifken**, also die Darstellungen von Objekten und Szenen im dreidimensionalen Raum, sind in der heutigen Zeit allgegenwäritg, sei es in Form von Bildern, Videos oder Spielen.<br>
-Doch wie der Realismus hinter diesen erst ermöglicht wird, basiert auf **Überlegungen und Berechnungen in der Mathematik**.
+**3D-Graifken**, also die Darstellungen von Objekten und Szenen im dreidimensionalen Raum, sind in der heutigen Zeit allgegenwärtig, sei es in Form von Bildern, Videos oder Spielen.
+Doch wie die Geometrie hinter diesen erst ermöglicht wird, geht auf **Überlegungen und Berechnungen in der Mathematik** zurück. <br>
+**Ziel der Arbeit: Programmieren einer eigenen 3D-Simulation**
+Dabei muss ich auf die folgenden Bedingungen achten:
+- Das Programm soll selber die Lage von sämtlichen dreidimensionalen Formen sowie deren Änderungen im Raum (hauptsächlich in Form von Translationen und Rotationen) möglichst präzis berechnen und darstellen können.
+- Für die geometrischen Berechnungen werden zwei Ansätze verwendet und verglichen:
+	- Eulerwinkel und 3x3-Matrizen
+	- Quaternionen
+- Es wird höchstwahrscheinlich mit Python mithilfe der Bibliothek "matplotlib" programmiert.
+- Auf die spezifischen 3D-Funktionen, die von matplotlib angeboten werden, die eigentlichen Berechnungen und Projektionen aber selber durchführen, wird verzichtet.
 
 ## Ordnerstruktur
-- `Theorie`: alle theorietische Grundlagen
-- `Dokuementation`: Dokumentation meines Arbetisprozesses 
+- `Theorie`: alle theoretische Grundlagen
+- `Dokuementation`: Dokumentation meines Arbeitsprozesses 
 - `Zeitplan`: 
 - `Code`: 
