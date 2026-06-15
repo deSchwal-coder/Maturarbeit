@@ -152,9 +152,12 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ### Was habe ich gemacht / Notitzen:
 
-**Alte Maturarbeit über Flugsimulatoren angeschaut:**
-- 
-
+**Alte Maturarbeit über die Erstellung eines Flugsimulators angeschaut:**
+- Der Flugsimulator besteht aus vier Komponenten:
+	- **Die Landschaft** besteht aus Objekten, die durch Punkten und Verbindungskanten modelliert werden. Die Punkten werden durch die Weltkoordinaten x, y, z bestimmt.
+	- **Das Flugzeug** besteht aus einem Punkt M sowie drei senkrecht zueinander stehenden Einheitsvektoren $\vec{n}$ (Längsachse), $\vec{r}$ (Querachse) und $\vec{s}$ (Hochachse). M ist der Mittelpunkt des Cockpitfensters und legt die Position des Flugzeugs im Raum fest und mit den Einheitsvektoren lässt sich die Lage bestimmen.
+	- **Die Cockpitsicht** stellt die Sicht des Piloten dar. Die Landschaft wird auf eine Projektionsebene $\pi$, die durch M, $\vec{r}$ und $\vec{s}$ aufgespannt wird, zentralprojiziert. Ein weiterer Punkt A, der 0.5 Meter hinter der Projektionsebene liegt, dient als Projektionszentrum. Die Bildpunkte werden durch die Bildkoordinaten u und v festgelegt.
+	- **Die Steuerung** des Flugzeugs besteht aus einer Translation in Richtung der Längsachse sowie drei Rotationen um die Längs-, Quer- und Hochachse.
 
 ## Datum
 
