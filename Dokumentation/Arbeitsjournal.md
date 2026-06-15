@@ -143,17 +143,17 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - Ziel und Rahmenbedingungen des Projekts angegeben
 
 
-## Datum
+## 15.06.2026
 
-`Zeit: ...`
+`Zeit: 45 min`
 
 ### Quellen:
-
 - ...
 
 ### Was habe ich gemacht / Notitzen:
 
-...
+**Alte Maturarbeit über Flugsimulatoren angeschaut:**
+- 
 
 
 ## Datum
