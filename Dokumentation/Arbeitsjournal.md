@@ -148,7 +148,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 `Zeit: 45 min`
 
 ### Quellen:
-- ...
+- Theorie\flight_simulator.PDF
 
 ### Was habe ich gemacht / Notitzen:
 
