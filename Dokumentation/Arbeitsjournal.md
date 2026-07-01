@@ -39,6 +39,24 @@
 - Erweiterung auf Quaternionen: 4 Komponenten (3 imaginäre + 1 reale) → Rotationen im 4D-Raum auf 3D-Raum projizieren
 
 
+## 21.05.26
+
+`Zeit: 45 min`
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+**Erste Besprechung mit Herrn Anderegg:**
+- Aufgabe bis zur nächsten Besprechung:
+    - Einlesen, Fragestellung schärfen, Quellen suchen.
+    - Abklären, ob das Programmieren realistisch ist.
+    - Quaternionen recherchieren, Zusammenhang mit Drehungen im 3D-Raum
+- **Nächste Besprechung: 18.06.26**
+
+
 ## 25.05.26
 
 `Zeit: 20 min` 
@@ -158,6 +176,26 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 	- **Das Flugzeug** besteht aus einem Punkt M sowie drei senkrecht zueinander stehenden Einheitsvektoren $\vec{n}$ (Längsachse), $\vec{r}$ (Querachse) und $\vec{s}$ (Hochachse). M ist der Mittelpunkt des Cockpitfensters und legt die Position des Flugzeugs im Raum fest und mit den Einheitsvektoren lässt sich die Lage bestimmen.
 	- **Die Cockpitsicht** stellt die Sicht des Piloten dar. Die Landschaft wird auf eine Projektionsebene $\pi$, die durch M, $\vec{r}$ und $\vec{s}$ aufgespannt wird, zentralprojiziert. Ein weiterer Punkt A, der 0.5 Meter hinter der Projektionsebene liegt, dient als Projektionszentrum. Die Bildpunkte werden durch die Bildkoordinaten u und v festgelegt.
 	- **Die Steuerung** des Flugzeugs besteht aus einer Translation in Richtung der Längsachse sowie drei Rotationen um die Längs-, Quer- und Hochachse.
+
+
+## 18.06.2026: 
+
+`Zeit: 45 min`
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+**Zweite Besprechung mit Herrn Anderegg**:
+- Produkt der Arbeit festgelegt: 
+    - Python Programm, das Positionen und Veränderungen im 3D-Raum selber berechnet und darstellt. Diese Simulation besteht aus einer dreidimensionalen Umgebung und aus einem Objekt (z.B ein Flugzeug oder Auto), das sich in dieser bewegen und drehen kann.
+- Input: eventuell am Schluss Raytracing in die Simulation einbauen
+- Aufgabe bis zur nächster Besprechung:
+    - Konzept mit Zeitplan erstellen
+- **Nächste Besprechung: Nach den Sommerferien**
+
 
 ## Datum
 
