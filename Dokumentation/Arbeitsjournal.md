@@ -199,15 +199,15 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## 3.07.26
 
-`Zeit: ...`
+`Zeit: 30 min`
 
 ### Quellen:
 
 - Theorie\RD2_Quaternions.pdf
 
 ### Was habe ich gemacht / Notitzen:
+*"An Introduction to 3D Orientations and Quaternions"* von der ETH angeschaut
 
-...
 
 
 ## Datum
