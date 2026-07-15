@@ -197,6 +197,19 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - **Nächste Besprechung: Nach den Sommerferien**
 
 
+## 3.07.26
+
+`Zeit: ...`
+
+### Quellen:
+
+- Theorie\RD2_Quaternions.pdf
+
+### Was habe ich gemacht / Notitzen:
+
+...
+
+
 ## Datum
 
 `Zeit: ...`
