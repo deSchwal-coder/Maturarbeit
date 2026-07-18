@@ -14,10 +14,10 @@ Dabei muss ich auf die folgenden Bedingungen achten:
 	- Eulerwinkel und 3x3-Matrizen
 	- Quaternionen
 - Es wird höchstwahrscheinlich mit Python mithilfe der Bibliothek "matplotlib" programmiert.
-- Auf die spezifischen 3D-Funktionen, die von matplotlib angeboten werden, die eigentlichen Berechnungen und Projektionen aber selber durchführen, wird verzichtet.
+- Auf die spezifischen 3D-Funktionen (von matplotlib), die die eigentlichen Berechnungen und Projektionen selber durchführen, wird verzichtet.
 
 ## Ordnerstruktur
-- `Theorie`: alle theoretische Grundlagen
+- `Theorie`: alle theoretische Grundlagen zu Eulerwinkel und Quaternionen
 - `Dokuementation`: Dokumentation meines Arbeitsprozesses 
 - `Zeitplan`: 
 - `Code`: 
