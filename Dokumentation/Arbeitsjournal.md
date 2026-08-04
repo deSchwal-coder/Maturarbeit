@@ -188,7 +188,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ### Was habe ich gemacht / Notitzen:
 
-**Zweite Besprechung mit Herrn Anderegg**:
+**Zweite Besprechung mit Herrn Anderegg:**
 - Produkt der Arbeit festgelegt: 
     - Python Programm, das Positionen und Veränderungen im 3D-Raum selber berechnet und darstellt. Diese Simulation besteht aus einer dreidimensionalen Umgebung und aus einem Objekt (z.B ein Flugzeug oder Auto), das sich in dieser bewegen und drehen kann.
 - Input: eventuell am Schluss Raytracing in die Simulation einbauen
@@ -209,15 +209,51 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 *"An Introduction to 3D Orientations and Quaternions"* von der ETH angeschaut
 
 
+## 18.07.26
 
-## Datum
-
-`Zeit: ...`
+`Zeit: 40 min`
 
 ### Quellen:
 
-- ...
+- [Getting Started with Python in VS Code](https://code.visualstudio.com/docs/python/python-tutorial)
 
 ### Was habe ich gemacht / Notitzen:
 
-...
+**Python-Projekt im Ordner "Code" erstellt:**
+- "Virtual Environment"(venv) erstellt
+- Python-Skript "main" erstellt
+
+
+## 28.07.26
+
+`Zeit: 40 min`
+
+### Quellen:
+
+- [Learn Matplotlib in 30 Minutes - Python Matplotlib Tutorial](https://youtu.be/7Lc2AxiM17o?si=epTeHuKqx-u1CoMA)
+- [numpy.array Erklärvideo](https://youtu.be/s5xK24zEAKg?si=Dz7A1LyvZBeTD-Tg)
+
+### Was habe ich gemacht / Notitzen:
+
+**Grundlagen von numpy und matplotlib gelernt:**
+- Was sind **Arrays** in numpy? Wozu werden sie verwendet? (wichitg für diese Arbeit: Vektoren und Matrizen)
+- Wie wird matplotlib verwendet, um **Daten/Funktionen** grafisch zu visualisieren?
+- matplotlib Graphen stilisieren (Achsenbeschriftungen, Titel, Farben, etc.)
+
+
+## 29.07.26
+
+`Zeit: 50 min`
+
+### Quellen:
+
+- [Professional 3D Plotting in Matplotlib](https://youtu.be/fAztJg9oi7s?si=5EzI-45VsRC3HNVF)
+- [numpy.meshgrid Erklärvideo](https://youtu.be/sHwdoSQpMFQ?si=OuOz5TAr7dPAzIOf)
+
+### Was habe ich gemacht / Notitzen:
+
+**3D-Graphen mit matplotlib erstellen:**
+- Funktionen mit zwei Variabeln mithilfe von **numpy.meshgrid** als Flächen im 3D-Raum darstellen
+- **Farbpalette ("cmap")**: Höhe eines Punkts in der Fläche mit einer Farbe kennzeichnen
+
+**numpy weiter geübt**

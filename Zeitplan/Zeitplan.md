@@ -18,11 +18,11 @@
 
 ## Herbstsemester 2026/7
 
-### Bis zum 18. Oktober 2026 (Ende Herbstferien)
+### Bis zum 18. Oktober 2026 (Ende Herbstferien):
 
 - Programm fertig
 
-### Bis zum 3. Januar 2027 (Ende Weihnachtsferien)
+### Bis zum 3. Januar 2027 (Ende Weihnachtsferien):
 
 - Arbeit fertig geschrieben
 
