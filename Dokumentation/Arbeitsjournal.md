@@ -74,7 +74,7 @@
 - Wie Multiplikation mit komplexen Einheitswuzeln (komplexen Zahlen mit Betrag 1) analog zu einer Rotation eines Kreises ist, so stellt man sich Multiplikation mit Einheitsquaternionen als eine Rotation einer Kugel im vierdimensionalen Raum vor.
 
 
-## 3.6.26
+## 03.06.26
 
 `Zeit: 20 min` 
 
@@ -87,7 +87,7 @@
 Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronisch festzuhalten (momentan schreibe ich noch alle Notizen auf Papier)
 
 
-## 6.6.26
+## 06.06.26
 
 `Zeit: 60 min` 
 
@@ -106,7 +106,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - Linksmultiplikation mit einer Quaternion q, gefolgt mit einer Rechtsmultiplikation der konjugierten Quaternion von q, ist analog zu einer Drehung um q.
 
 
-## 9.6.26
+## 09.06.26
 
 `Zeit: 60 min` 
 
@@ -121,7 +121,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - Notizen vervollständigt
 
 
-## 10.6.26
+## 10.06.26
 
 `Zeit: 8:40 bis 12:20 (4 Lektionen)`  
 
@@ -197,7 +197,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - **Nächste Besprechung: Nach den Sommerferien**
 
 
-## 3.07.26
+## 03.07.26
 
 `Zeit: 30 min`
 
@@ -257,3 +257,29 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - **Farbpalette ("cmap")**: Höhe eines Punkts in der Fläche mit einer Farbe kennzeichnen
 
 **numpy weiter geübt**
+
+
+## 05.08
+
+`Zeit: 35 min`
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+**Python-Klassen für Quaternionen und Eulerwinkel erstellt**
+
+
+## Datum
+
+`Zeit: ...`
+
+### Quellen:
+
+- ...
+
+### Was habe ich gemacht / Notitzen:
+
+...
