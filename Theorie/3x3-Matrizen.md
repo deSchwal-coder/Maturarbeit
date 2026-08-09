@@ -42,29 +42,36 @@ Die Matrix $M \cdot N$ entsteht, wenn zuerst die Abbildung $g$, dann die Abbildu
 ### Skalierung
  
 $$S = \begin{pmatrix}s_x&0&0\\\\0&s_y&0\\\\0&0&s_z\end{pmatrix}$$
+
 Die **x-, y- und z-Komponente eines Vektors** werden um die Faktoren $s_x$, $s_y$ und $s_z$ skaliert.
  
 ### Rotation
  
 Um die **x-Achse**:
+
 $$R_x(\phi) = \begin{pmatrix}1&0&0\\\\0&cos\phi&-sin\phi\\\\0&sin\phi&cos\phi\end{pmatrix}$$
  
 Um die **y-Achse**:
+
 $$R_y(\phi) = \begin{pmatrix}cos\phi&0&sin\phi\\\\0&1&0\\\\-sin\phi&0&cos\phi\end{pmatrix}$$
  
 Um die **z-Achse**:
+
 $$R_z(\phi) = \begin{pmatrix}cos\phi&-sin\phi&0\\\\sin\phi&cos\phi&0\\\\0&0&1\end{pmatrix}$$
 Ein Vektor wird **um einen Winkel $\phi$ um einer der drei Richtungsachsen** rotiert. Diese Grundrotationen können kombiniert werden, um den Vektor um eine beliebige Achse zu drehen.
  
 ### Scherung
  
 Parallel zur **xy-Ebene**:
+
 $$H_{xy} = \begin{pmatrix}1&0&a_x\\\\0&1&a_y\\\\0&0&1\end{pmatrix}$$
  
 Parallel zur **yz-Ebene**:
+
 $$H_{yz} = \begin{pmatrix}1&0&0\\\\a_y&1&0\\\\a_z&0&1\end{pmatrix}$$
  
 Parallel zur **xz-Ebene**:
+
 $$H_{xz} = \begin{pmatrix}1&a_x&0\\\\0&1&0\\\\0&a_z&1\end{pmatrix}$$
  
 Ein Vektor wird **parallel zu einer Koordinatenebene** verschoben. Dreidimensionale Formen werden durch diese Transformation verzerrt, **doch ihr Volumen bleibt erhalten**. $a_x$, $a_y$ und $a_z$ sind die **Scherungsgrade**.
