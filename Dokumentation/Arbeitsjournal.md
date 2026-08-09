@@ -259,7 +259,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 **numpy weiter geübt**
 
 
-## 05.08
+## 05.08.26
 
 `Zeit: 35 min`
 
@@ -272,14 +272,15 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 **Python-Klassen für Quaternionen und Eulerwinkel erstellt**
 
 
-## Datum
+## 09.08.26
 
-`Zeit: ...`
+`Zeit: 45 min`
 
 ### Quellen:
 
-- ...
+–
 
 ### Was habe ich gemacht / Notitzen:
 
-...
+**Notitzen zu 3x3-Matrizen und Eulerwinkel in Markdown festgeschrieben (vorher auf Papier):**
+- Ich habe schlussendlich dagegen entschieden, alle Notitzen in einen Obsidian-Ordner zu übertragen.
