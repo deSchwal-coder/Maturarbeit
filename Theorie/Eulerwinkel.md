@@ -9,10 +9,10 @@ Unter Eulerwinkel versteht man eine Folge von drei Winkeln ($\alpha$, $\beta$ un
 2. die lokale y-Achse **("2")** um den Winkel $\beta$
 3. die lokale x-Achse **("1")** um den Winkel $\gamma$
 
-<img title="" src="3-2-1(0).png" alt="3-2-1(0)" width="100" style="zoom:150%;">
-<img title="" src="3-2-1(1).png" alt="3-2-1(1)" width="100" style="zoom:150%;">
-<img title="" src="3-2-1(2).png" alt="3-2-1(2)" width="100" style="zoom:150%;">
-<img title="" src="3-2-1(3).png" alt="3-2-1(3)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel321-0.png" alt="3-2-1(0)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel321-1.png" alt="3-2-1(1)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel321-2.png" alt="3-2-1(2)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel321-3.png" alt="3-2-1(3)" width="100" style="zoom:150%;">
 
 *https://www.youtube.com/watch?v=2Cwa6hfn2K0&list=WL&index=11*
 
@@ -21,10 +21,10 @@ Unter Eulerwinkel versteht man eine Folge von drei Winkeln ($\alpha$, $\beta$ un
 2. die lokale x-Achse **("1")** um den Winkel $\beta$
 3. die lokale z-Achse **("3")** um den Winkel $\gamma$
 
-<img title="" src="3-1-3(0).png" alt="3-1-3(0)" width="100" style="zoom:150%;">
-<img title="" src="3-1-3(1).png" alt="3-1-3(1)" width="100" style="zoom:150%;">
-<img title="" src="3-1-3(2).png" alt="3-1-3(2)" width="100" style="zoom:150%;">
-<img title="" src="3-1-3(3).png" alt="3-1-3(3)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel313-0.png" alt="3-1-3(0)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel313-1.png" alt="3-1-3(1)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel313-2.png" alt="3-1-3(2)" width="100" style="zoom:150%;">
+<img title="" src="Eulerwinkel313-3.png" alt="3-1-3(3)" width="100" style="zoom:150%;">
 
 *https://www.youtube.com/watch?v=gzliGOj9P7w&list=WL&index=9*
 
