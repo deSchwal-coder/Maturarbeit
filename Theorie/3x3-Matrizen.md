@@ -49,15 +49,15 @@ Die **x-, y- und z-Komponente eines Vektors** werden um die Faktoren $s_x$, $s_y
  
 Um die **x-Achse**:
 
-$$R_x(\phi) = \begin{pmatrix}1&0&0\\\\0&cos\phi&-sin\phi\\\\0&sin\phi&cos\phi\end{pmatrix}$$
+$$R_x(\phi) = \begin{pmatrix}1&0&0\\\\0&\cos{\phi}&-\sin{\phi}\\\\0&\sin{\phi}&\cos{\phi}\end{pmatrix}$$
  
 Um die **y-Achse**:
 
-$$R_y(\phi) = \begin{pmatrix}cos\phi&0&sin\phi\\\\0&1&0\\\\-sin\phi&0&cos\phi\end{pmatrix}$$
+$$R_y(\phi) = \begin{pmatrix}\cos{\phi}&0&\sin{\phi}\\\\0&1&0\\\\-\sin{\phi}&0&\cos{\phi}\end{pmatrix}$$
  
 Um die **z-Achse**:
 
-$$R_z(\phi) = \begin{pmatrix}cos\phi&-sin\phi&0\\\\sin\phi&cos\phi&0\\\\0&0&1\end{pmatrix}$$
+$$R_z(\phi) = \begin{pmatrix}\cos{\phi}&-\sin{\phi}&0\\\\\sin{\phi}&\cos{\phi}&0\\\\0&0&1\end{pmatrix}$$
 Ein Vektor wird **um einen Winkel $\phi$ um einer der drei Richtungsachsen** rotiert. Diese Grundrotationen können kombiniert werden, um den Vektor um eine beliebige Achse zu drehen.
  
 ### Scherung

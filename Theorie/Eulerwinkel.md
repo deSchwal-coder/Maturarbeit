@@ -28,8 +28,10 @@ Unter Eulerwinkel versteht man eine Folge von drei Winkeln ($\alpha$, $\beta$ un
 
 *https://www.youtube.com/watch?v=gzliGOj9P7w&list=WL&index=9*
 
-## Roll-Nick-Gier Winkel (beschreibt die Ausrichtung eines FLugzeugs)
+## Roll-Nick-Gier Winkel (beschreibt die Ausrichtung eines Flugzeugs)
 
 <img title="" src="Roll_Nick_Gier.png" alt="Roll_Nick_Gier" width="300" style="zoom:150%;">
 
 *https://de.wikipedia.org/wiki/Roll-Nick-Gier-Winkel*
+
+### $\rightarrow$ Diese Rotationen können durch Matrizen dargestellt werden!

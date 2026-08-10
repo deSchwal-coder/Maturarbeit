@@ -284,3 +284,29 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 **Notitzen zu 3x3-Matrizen und Eulerwinkel in Markdown festgeschrieben (vorher auf Papier):**
 - Ich habe schlussendlich dagegen entschieden, alle Notitzen in einen Obsidian-Ordner zu übertragen.
+
+
+## 10.08.26
+
+`Zeit: 30 min`
+
+### Quellen:
+
+- [How quaternions (4d numbers) visualize 3d space](https://www.youtube.com/watch?v=-zsnHbQyRnc)
+
+### Was habe ich gemacht / Notitzen:
+
+**Angefangen, meine Notitzen zu Quaternionen besser zu strukturieren und auf Markdown zu fassen**
+
+
+## Datum
+
+`Zeit: ...`
+
+### Quellen:
+
+- ...
+
+### Was habe ich gemacht / Notitzen:
+
+...
