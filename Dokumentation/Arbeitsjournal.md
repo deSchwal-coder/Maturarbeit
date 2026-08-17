@@ -283,7 +283,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 ### Was habe ich gemacht / Notitzen:
 
 **Notitzen zu 3x3-Matrizen und Eulerwinkel in Markdown festgeschrieben (vorher auf Papier):**
-- Ich habe schlussendlich dagegen entschieden, alle Notitzen in einen Obsidian-Ordner zu übertragen.
+- Ich habe schlussendlich dagegen entschieden, alle Notitzen in einen Obsidian-Ordner zu übertragen. Begründung: In VS-Code zu arbeiten (vor allem mit dem "Split-View"), passt schon sehr gut zu mir.
 
 
 ## 10.08.26
@@ -297,6 +297,41 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 ### Was habe ich gemacht / Notitzen:
 
 **Angefangen, meine Notitzen zu Quaternionen besser zu strukturieren und auf Markdown zu fassen**
+
+
+## 17.08.26 (erster Tag nach den Sommerferien)
+
+`Zeit: 50 min`
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+**Notizen zu Quaternionen in zwei Dateien aufgeteilt:**
+- Der erste Teil beinhaltet die allgemeine Definition von Quaternionen und die wichtigsten Begriffe
+- Der zweite Teil erklärt den Zusammenhang zwischen Quaternionen und Rotationen in 3D.
+
+**Datei erstellt, um ALLE Quellen aufzulisten (Quellen.md)**
+
+**Wichtige Aufgaben für die nächsten zwei Wochen:**
+- **Theorie:** Gimbal-Lock Problem anschauen, alle Notitzen vervollständigen
+- **Zeitplan:** Zeitplan genauer bearbeiten
+- **Code:** Basis der 3D-Simulation fertig haben (grundlegende Operationen, Punktedaten speichern, Kamera, etc.)
+
+
+## 19.08.26
+
+`Zeit: ...`
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+**Besprechung mit Herrn Anderegg:**
 
 
 ## Datum

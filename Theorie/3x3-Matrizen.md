@@ -1,6 +1,6 @@
 # 3D-Transformationen mit Matrizen
  
-Jeder Punkt $P(a|b|c)$ wird mit einem **Vektor** $\vec{v}=\begin{pmatrix} a \\\\ b \\\\ c \end{pmatrix}$ dargestellt.
+Jeder Punkt $P(a|b|c)$ im 3D-Raum ($\mathbb{R^3}$)wird mit einem **Vektor** $\vec{v}=\begin{pmatrix} a \\\\ b \\\\ c \end{pmatrix}$ dargestellt.
  
 $$\begin{pmatrix} a \\\\ b \\\\ c \end{pmatrix} = a\begin{pmatrix}1\\\\0\\\\0\end{pmatrix} + b\begin{pmatrix}0\\\\1\\\\0\end{pmatrix} + c\begin{pmatrix}0\\\\0\\\\1\end{pmatrix}$$
  

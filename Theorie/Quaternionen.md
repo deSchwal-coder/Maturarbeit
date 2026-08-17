@@ -1,6 +1,6 @@
 # Quaternionen
 
-Quaternionen sind eine Erweitererung der komplexen Zahlen in **vier Dimensionen**:
+Quaternionen sind eine Erweiterung der komplexen Zahlen in **vier Dimensionen ($\mathbb{R^4}$)**:
 
 $$\text{komplexe Zahl: }a + bi$$
 
@@ -8,11 +8,13 @@ $$\text{Quaternion: }a + bi + cj + dk$$
 
 $$(a, b, c, d\in \mathbb{R})$$
 
-Eine Quaternion besteht aus einem **Realteil (a)** und einem **Imaginärteil aus drei Komponenten (bi, cj, und dk)**. i, j und k sind die **imaginäre Einheiten**.
+Eine Quaternion besteht aus einem **Realteil (a)** und einem **Imaginärteil aus drei Komponenten (bi + cj + dk)**. $i$, $j$ und $k$ sind die **imaginäre Basiseinheiten**.
 
 ### Multiplikationsregeln:
 
-$$i^2=j^2=k^2=1$$
+$$i^2=j^2=k^2=-1$$
+
+$$ijk = -1$$
 
 $$ij=-ji=k$$
 
@@ -22,7 +24,7 @@ $$ki=-ik=j$$
 
 **$\rightarrow$ NICHT kommutativ!**
 
-Mit diesen Regeln kann man zwei beliebige Quaternionen multiplizieren:
+Mit dem **Distributivgesetz** können zwei beliebige Quaternionen multipliziert werden:
 
 $$(w + xi + yj + zk)(a + bi + cj + dk) = $$
 
@@ -30,42 +32,45 @@ $$wa + wbi + wcj + wdk + xai - xb + xck - xdj + yaj - ybk - yc + ydi + zak + zbj
 
 $$(wa - xb - yc - zd) + (wb + xa + yd - zc)i + (wc - xd + ya + zb)j + (wd + xc - yb + za)k$$
 
-## Vorwissen: Multiplikation von komplexen Zahlen
+## Wichtige Begriffe
 
-Anhand der folgenden Beispiele erkennt man, dass eine Multiplikation mit einer komplexen Zahl analog zu einer **Transformation in der komplexen Zahlenebene** ist.
+**Gegeben ist eine Quaternion $q = w + xi + yj + zk$ mit $\operatorname{Re}(q) = w$ und $\operatorname{Im}(q) = xi + yj + zk$**
 
-<img title="" src="Multiplikation_mit_i.png" alt="Multiplikation mit i" width="300" style="zoom:120%;">
+### Skalar- und Vektorteil:
 
-*https://www.desmos.com/geometry?lang=de*
+Der Realteil und der Imaginärteil von $q$ werden auch jeweils als **Skalarteil** bzw. als **Vektorteil** bezeichnet. Der Vektorteil wird oft mit dem Vektor $\vec{q} = \begin{pmatrix}x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^3}$ dargestellt.
 
-Multiplikation mit einer komplexen Zahl  der Form
+### Konjugation
 
-$$e^{i\phi} = \cos{\phi} + i \cdot \sin{\phi}$$
+**Die konjugierte Quaternion** zu $q$ ist $\bar{q} = w - xi - yj - zk =\operatorname{Re}(q) - \operatorname{Im}(q)$.
 
-$$\text{ (Betrag = 1)}$$
+### Betrag
 
-resultiert in eine **reine Rotation** (der Betrag bleibt gleich) um den Winkel $\phi$.
-
-<img title="" src="Multiplikation_komplexe_Zahl.png" alt="Multiplikation mit einer beliebigen komplexen Zahl" width="300" style="zoom:140%;">
-
-*https://www.desmos.com/geometry?lang=de*
-
-Multiplikation mit einer beliebigen komplexen Zahl
-
-$$r \cdot e^{i\phi}$$
-
-$$\text{ (r ist der Betrag)}$$
-
-resultiert in eine **Rotation um den Winkel $\phi$** und eine **Sklarierung um den Faktor $r$**.
-
-## Multiplikationen von Quaternionen als Transformationen im vierdimensionalen Raum *(noch nicht vervollständigt)*
-
-Der gesamte 4d-Raum bleibt uns Wir können uns nur drei Dimensionen räumlich vorstellen.
-
-<img title="" src="3D_Raum.png" alt="Dreidimensionaler Teil eines vierdimesnionalen Raums" width="300" style="zoom:140%;">
-
-*https://www.geogebra.org/3d?lang=de*
-
-i, j und k liegen jeweils in der x-, y- und z-Achse. Die reelle Achse steht senkrecht zu den anderen drei Achsen. Der Punkt 1  liegt in dieser vierten Achse mit einem Abstand von 1, doch es scheint wegen unserer begrenzter Ansicht am Ursprung zu liegen. 
+Der Betrag $|q|$ von $q$ ist $\sqrt{w^2 + x^2 + y^2 + z^2}$ und entspricht der Länge des Vektors $\begin{pmatrix}w\\\\x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^4}$
 
 
+### Reine Quaternion
+
+Eine Quaternion $p = xi + yj + zk$, **deren Realteil 0 ist**, wird als reine Quaternion bezeichnet. Die Menge aller reinen Quaternionen ist ein **dreidimensionaler Vektorraum**, in dem $i$, $j$ und $k$ die Basis bilden.
+
+### Einheitsquaternion
+
+Eine Quaternion, deren Betrag 1 ist, heisst Einheitsquaternion. Die Menge aller Einheitsquaternionen ist eine **Sphäre im vierdimensionalen Raum $\mathbb{R^4}$** (alle Punkte liegen in einem Abstand von 1 vom Ursprung). Die normierte Form der Quaternion $q$ (der Betrag von $q$ wird auf 1 gesetzt) ist:
+
+$$\frac{q}{|q|} = \frac{w}{|q|} + \frac{x}{|q|}i + \frac{y}{|q|}j + \frac{z}{|q|}k$$
+
+### Polarform
+
+Jede Quaternion kann auch in **Polarform** geschrieben werden.
+
+Beispiel mit $q$:
+
+$$q = |q|(\cos{\theta} + \hat{u}\sin{\theta})$$
+
+$$|q|: \text{Betrag von q}$$
+
+$$\theta: \text{Rotationswinkel}$$
+
+$$\hat{u}: \text{normierte Form vom Vektor} \begin{pmatrix}x\\\\y\\\\z\end{pmatrix}$$
+
+**Polarform einer reinen Einheitsquaternion** (Betrag = 1, Realteil = 0): $\cos{\theta} + \sin{\theta}(xi + yj + zk)$
