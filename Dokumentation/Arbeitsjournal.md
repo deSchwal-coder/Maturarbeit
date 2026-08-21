@@ -323,7 +323,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## 19.08.26
 
-`Zeit: ...`
+`Zeit: 40 min`
 
 ### Quellen:
 
@@ -332,6 +332,14 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 ### Was habe ich gemacht / Notitzen:
 
 **Besprechung mit Herrn Anderegg:**
+- Programm zur IDTW Flugsimulator angeschaut (TigerJython)
+    - Eine Landschaft aus Punkten, die alle 3 Koordinaten besitzen, wird auf ein 2D-Bildschirm projiziert. Mit Pfeiltasten kann man sich in der Landschaft bewegen, bzw. der Bildschrim bewegt sich in der Landschaft.
+
+- **Aufgabe:** Programm so anpassen, dass es mit python funktioniert $\rightarrow$ matplotlib statt gpanel!
+    - Das Programm soll **eine einfache 3D-Landschaft (Würfel) auf dem Bildschirm anzeigen**. Die Berechungen der Punktekoordinaten nach einer Rotation werden mit Eulerwinkel und mit Quaternionen ausgeführt, damit die zwei verglichen werden können.
+
+- **Nächste Besprechung: 9.9.26**
+
 
 
 ## Datum
