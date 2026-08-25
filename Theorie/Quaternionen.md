@@ -48,6 +48,10 @@ Der Realteil und der Imaginärteil von $q$ werden auch jeweils als **Skalarteil*
 
 Der Betrag $|q|$ von $q$ ist $\sqrt{w^2 + x^2 + y^2 + z^2}$ und entspricht der Länge des Vektors $\begin{pmatrix}w\\\\x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^4}$
 
+### Inverse
+
+Das Inverse einer Quaternion...
+
 
 ### Reine Quaternion
 
