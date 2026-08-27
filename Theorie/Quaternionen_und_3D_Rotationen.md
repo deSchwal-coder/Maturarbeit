@@ -4,7 +4,7 @@
 
 Anhand der folgenden Beispiele erkennt man, dass eine Multiplikation mit einer komplexen Zahl analog zu einer **Transformation in der komplexen Zahlenebene** ist.
 
-<img title="" src="Multiplikation_mit_i.png" alt="Multiplikation mit i" width="300" style="zoom:120%;">
+<img title="" src="Bilder\Multiplikation_mit_i.png" alt="Multiplikation mit i" width="300" style="zoom:120%;">
 
 *https://www.desmos.com/geometry?lang=de (Das Bild ist in MS Word beschriftet worden.)*
 
@@ -21,7 +21,7 @@ resultiert in eine **reine Rotation** (der Betrag bleibt gleich) um den Winkel $
 - Multiplikation mit $-1$ $\rightarrow$ Drehung um 180°
 - Multiplikation mit $\frac{\sqrt{3}}{2} + \frac{1}{2}i$ $\rightarrow$ Drehung um 30° im Gegenuhrzeigersinn
 
-<img title="" src="Multiplikation_komplexe_Zahl.png" alt="Multiplikation mit einer beliebigen komplexen Zahl" width="300" style="zoom:140%;">
+<img title="" src="Bilder\Multiplikation_komplexe_Zahl.png" alt="Multiplikation mit einer beliebigen komplexen Zahl" width="300" style="zoom:140%;">
 
 *https://www.desmos.com/geometry?lang=de (Das Bild ist in MS Word beschriftet worden.)*
 
@@ -39,13 +39,13 @@ resultiert in eine **Rotation um den Winkel $\phi$** und eine **Sklarierung um d
 
 Da wir uns im Raum nur drei Dimensionen vorstellen können, muss der gesamte 4D-Raum auf 3D projizieren.
 
-<img title="" src="4D_Kugel.png" alt="Repräsentation einer vierdimensionalen Kugel als eine dreidimensionale Kugel" width="300" style="zoom:300%;">
+<img title="" src="Bilder\4D_Kugel.png" alt="Repräsentation einer vierdimensionalen Kugel als eine dreidimensionale Kugel" width="300" style="zoom:300%;">
 
 *https://youtu.be/jTgdKoQv738?si=RI01SNXnGWI6PcWf&t=445 (Das originelle Bild ist auf Englisch. In MS-Paint habe ich die englischen Textstellen durch deutsche ersetzt.)*
 
 Die obere Grafik zeigt eine 4D-Kugel als eine 3D-Kugel, wobei die rote Äquatorebene den 3D-Raum mit der Basis $i$, $j$ und $k$ repräsentiert. Die reelle Achse steht senkrecht zu den drei Achsen des 3D-Raums. Jeder Punkt auf der Kugel steht für eine Einheitsquaternion (angenommen, der Radius der Kugel ist 1).
 
-<img title="" src="3D_Raum.png" alt="Projektion des 4D-Raums" width="300" style="zoom:140%;">
+<img title="" src="Bilder\3D_Raum.png" alt="Projektion des 4D-Raums" width="300" style="zoom:140%;">
 
 *https://www.geogebra.org/3d?lang=de*
 

@@ -6,7 +6,8 @@ $$\begin{pmatrix} a \\\\ b \\\\ c \end{pmatrix} = a\begin{pmatrix}1\\\\0\\\\0\en
  
 **Einheitsvektoren** in x-, y- und z-Richtung:
  
-<img title="" src="Einheitsvektoren.png" alt="Einheitsvektoren" width="300" style="zoom:150%;">
+<img title="" src="Bilder\Einheitsvektoren.png" alt="Einheitsvektoren" width="300" style="zoom:150%;">
+
 *https://www.math3d.org*
  
 ## Lineare Transformation/Abbildung $f: P(a|b|c) \rightarrow P'(a'|b'|c')$

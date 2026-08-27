@@ -5,8 +5,6 @@ class Landschaft:
     def __init__(self, punkte, kanten):
         self.punkte = punkte
         self.kanten = kanten
-    
-
         
         
 punkte = np.array([ # Die Zahlen sind Koordinaten.
