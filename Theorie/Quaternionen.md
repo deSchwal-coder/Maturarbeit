@@ -34,24 +34,29 @@ $$(wa - xb - yc - zd) + (wb + xa + yd - zc)i + (wc - xd + ya + zb)j + (wd + xc -
 
 ## Wichtige Begriffe
 
-**Gegeben ist eine Quaternion $q = w + xi + yj + zk$ mit $\operatorname{Re}(q) = w$ und $\operatorname{Im}(q) = xi + yj + zk$**
+**Gegeben ist eine Quaternion $q = w + xi + yj + zk$ mit $\Re(q) = w$ und $\Im(q) = xi + yj + zk$**
 
 ### Skalar- und Vektorteil:
 
-Der Realteil und der Imaginärteil von $q$ werden auch jeweils als **Skalarteil** bzw. als **Vektorteil** bezeichnet. Der Vektorteil wird oft mit dem Vektor $\vec{q} = \begin{pmatrix}x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^3}$ dargestellt.
+Der Realteil und der Imaginärteil von $q$ werden auch jeweils als **Skalarteil** bzw. als **Vektorteil** bezeichnet. Der Vektorteil wird oft mit dem Vektor
+
+$$\vec{q} = \begin{pmatrix}x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^3}$$ 
+
+dargestellt.
 
 ### Konjugation
 
-**Die konjugierte Quaternion** zu $q$ ist $\bar{q} = w - xi - yj - zk =\operatorname{Re}(q) - \operatorname{Im}(q)$.
+**Die konjugierte Quaternion** $\overline{q}$ zu $q$ ist $w - xi - yj - zk =\Re(q) - \Im(q)$.
 
 ### Betrag
 
-Der Betrag $|q|$ von $q$ ist $\sqrt{w^2 + x^2 + y^2 + z^2}$ und entspricht der Länge des Vektors $\begin{pmatrix}w\\\\x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^4}$
+Der Betrag $|q|$ von $q$ ist $\sqrt{w^2 + x^2 + y^2 + z^2}$ und entspricht der Länge des Vektors 
+
+$$\begin{pmatrix}w\\\\x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^4}$$
 
 ### Inverse
 
-Das Inverse einer Quaternion...
-
+Das Inverse $q^{-1}$ von $q$ ist $\frac{\overline{q}}{|q|^2}$.
 
 ### Reine Quaternion
 
