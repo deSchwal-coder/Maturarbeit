@@ -46,7 +46,7 @@ dargestellt.
 
 ### Konjugation
 
-**Die konjugierte Quaternion** $\bar{q}$ zu $q$ ist $w - xi - yj - zk =\Re(q) - \Im(q)$.
+**Die konjugierte Quaternion** $\overline{q}$ zu $q$ ist $w - xi - yj - zk =\Re(q) - \Im(q)$.
 
 ### Betrag
 
@@ -56,8 +56,7 @@ $$\begin{pmatrix}w\\\\x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^4}$$
 
 ### Inverse
 
-Das Inverse $q^{-1}$ von $q$ ist $\frac{\bar{q}}{|q|^2}$
-
+Das Inverse $q^{-1}$ von $q$ ist $\frac{\overline{q}}{|q|^2}$.
 
 ### Reine Quaternion
 
