@@ -40,7 +40,7 @@ $$(wa - xb - yc - zd) + (wb + xa + yd - zc)i + (wc - xd + ya + zb)j + (wd + xc -
 
 Der Realteil und der Imaginärteil von $q$ werden auch jeweils als **Skalarteil** bzw. als **Vektorteil** bezeichnet. Der Vektorteil wird oft mit dem Vektor
 
-$$\vec{q} = \begin{pmatrix}x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^3}$$ 
+$$\vec{q} = \begin{pmatrix}x\\\\y\\\\z\end{pmatrix} \in \mathbb{R^3}$$
 
 dargestellt.
 

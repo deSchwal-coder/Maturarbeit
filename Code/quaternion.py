@@ -74,12 +74,3 @@ class Quaternion:
         # Division durch eine Quaternion
         return self * other.inv
 
-
-i = Quaternion(0, 1, 0, 0)
-j = Quaternion(0, 0, 1, 0)
-k = Quaternion(0, 0, 0, 1)
-q = Quaternion(0, 1, 0, 3)
-
-print(k * 3)
-
-print(bool(i == j*k))

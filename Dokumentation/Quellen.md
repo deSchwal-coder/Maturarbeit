@@ -7,6 +7,7 @@
     - [Lineare Abbildungen in 3D (3Blue1Brown)](https://youtu.be/rHLEWRxRGiM?si=mkBTRfYxvHHZndW9)
     - [Eulerwinkel (Alfonso Gonzalez - Astrodynamics & SE Podcast)](https://youtu.be/2Cwa6hfn2K0?si=5e5y7rj8RKJKWY2M)
     - [Hauptrotationen für Eulerwinkel (Alfonso Gonzalez - Astrodynamics & SE Podcast)](https://youtu.be/gzliGOj9P7w?si=Jp5fq5_jk2YDDLoB)
+    - [Gimbal Lock erklärt (GuerrillaCG)](https://youtu.be/zc8b2Jo7mno?si=gQNABXD0mLnrA2V4)
     - ChatGPT verwendet, um Unklarheiten zu diskutieren 
 - **Quaternionen:**
     - [Quaternionen visualisieren (3Blue1Brown)](https://youtu.be/d4EgbgTm0Bg?si=SCyWFbhJoODMe04r)
@@ -16,6 +17,9 @@
     - [Wie Quaternionen den 3D-Raum visualisieren (Wumbo)](https://youtu.be/-zsnHbQyRnc?si=OAsNd5muVBUyK4dk)
     - [Wie verwendet man Quaternionen (Positive Altitude)](https://youtu.be/bKd2lPjl92c?si=SAmJZ63LIhuVz0ZV)
     - ChatGPT verwendet, um Unklarheiten zu diskutieren 
+
+### Bücher:
+- "Visualizing Quaternions" von Andrew J. Hanson
 
 ### Notitzen:
 - Claude KI benutzt, um Formatierungs- und Rechtschriebfehler zu korrigieren

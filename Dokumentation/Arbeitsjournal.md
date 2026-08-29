@@ -336,10 +336,34 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
     - Eine Landschaft aus Punkten, die alle 3 Koordinaten besitzen, wird auf ein 2D-Bildschirm projiziert. Mit Pfeiltasten kann man sich in der Landschaft bewegen, bzw. der Bildschrim bewegt sich in der Landschaft.
 
 - **Aufgabe:** Programm so anpassen, dass es mit python funktioniert $\rightarrow$ matplotlib statt gpanel!
-    - Das Programm soll **eine einfache 3D-Landschaft (Würfel) auf dem Bildschirm anzeigen**. Die Berechungen der Punktekoordinaten nach einer Rotation werden mit Eulerwinkel und mit Quaternionen ausgeführt, damit die zwei verglichen werden können.
+    - Das Programm soll **eine einfache 3D-Landschaft (Würfel) auf einem 2D-Bildschirm anzeigen**. Die Berechungen der Punktekoordinaten nach einer Rotation werden mit Eulerwinkel und mit Quaternionen ausgeführt, damit die zwei verglichen werden können.
 
 - **Nächste Besprechung: 9.9.26**
 
+
+
+## 21.08 – 29.08.26
+
+`Zeit: Im Durchschnitt 30 bis 50 Minuten pro Tag`
+
+### Quellen:
+
+- Claude AI habe ich benutzt, um Fehler und Probleme im Code zu beheben, für die ich keine Lösung finden konnte.
+
+- "Visualizing Quaternions" von Andrew J. Hanson
+
+- [Euler (gimbal lock) Explained](https://youtu.be/zc8b2Jo7mno?si=gQNABXD0mLnrA2V4)
+
+### Was habe ich gemacht / Notitzen:
+
+- **Am Code weitergearbeitet:**
+    - Punkte in der 3D-Landschaft auf die 2D-Ebene projiziert
+    - Eulerwinkel- und Quaternionklassen erweitert
+
+- **Gimbal-Lock Problem angeschaut**
+
+- **Buch: "Visualizing Quaternions" von Andrew J. Hanson angeschaut**
+    - Ich hatte vor, das Buch aus der ETH-Bibliothek auszuleihen, doch ich habe es auch als pdf-Datei im Internet gefunden und unter *Theorie\Visualizing_Quaternions_AJ_Hanson.pdf* gespeichert.
 
 
 ## Datum
@@ -348,7 +372,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ### Quellen:
 
-- ...
+–
 
 ### Was habe ich gemacht / Notitzen:
 

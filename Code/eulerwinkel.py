@@ -80,9 +80,3 @@ def elementarmatrix(achse: str, winkel_rad = float): # Definiert die Rotationsma
                             [s, c, 0],
                             [0, 0, 1]])
 
-
-orientation = Eulerwinkel("xzx", (90, 70, 0))
-print(orientation)
-print(orientation.rotationsmatrix())
-
-
