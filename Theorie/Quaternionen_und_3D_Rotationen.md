@@ -39,13 +39,13 @@ resultiert in eine **Rotation um den Winkel $\phi$** und eine **Sklarierung um d
 
 Da wir uns im Raum nur drei Dimensionen vorstellen können, muss der gesamte 4D-Raum auf 3D projizieren.
 
-<img title="" src="Bilder\4D_Kugel.png" alt="Repräsentation einer vierdimensionalen Kugel als eine dreidimensionale Kugel" width="300" style="zoom:300%;">
+<img title="" src="Bilder\4D_Kugel.png" alt="Repräsentation einer vierdimensionalen Kugel als eine dreidimensionale Kugel" width="500" style="zoom:300%;">
 
 *https://youtu.be/jTgdKoQv738?si=RI01SNXnGWI6PcWf&t=445 (Das originelle Bild ist auf Englisch. In MS-Paint habe ich die englischen Textstellen durch deutsche ersetzt.)*
 
 Die obere Grafik zeigt eine 4D-Kugel als eine 3D-Kugel, wobei die rote Äquatorebene den 3D-Raum mit der Basis $i$, $j$ und $k$ repräsentiert. Die reelle Achse steht senkrecht zu den drei Achsen des 3D-Raums. Jeder Punkt auf der Kugel steht für eine Einheitsquaternion (angenommen, der Radius der Kugel ist 1).
 
-<img title="" src="Bilder\3D_Raum.png" alt="Projektion des 4D-Raums" width="300" style="zoom:140%;">
+<img title="" src="Bilder\3D_Raum.png" alt="Projektion des 4D-Raums" width="400" style="zoom:140%;">
 
 *https://www.geogebra.org/3d?lang=de*
 
