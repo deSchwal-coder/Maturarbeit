@@ -1,12 +1,16 @@
 # 3D-Transformationen mit Matrizen
  
-Jeder Punkt $P(a|b|c)$ im 3D-Raum ($\mathbb{R^3}$)wird mit einem **Vektor** $\vec{v}=\begin{pmatrix} a \\\\ b \\\\ c \end{pmatrix}$ dargestellt.
+Jeder Punkt $P(a|b|c)$ im 3D-Raum ( $\mathbb{R^3}$ ) wird mit einem **Vektor**
+
+$$\vec{v}=\begin{pmatrix} a \\\\ b \\\\ c \end{pmatrix}$$
+
+dargestellt.
  
 $$\begin{pmatrix} a \\\\ b \\\\ c \end{pmatrix} = a\begin{pmatrix}1\\\\0\\\\0\end{pmatrix} + b\begin{pmatrix}0\\\\1\\\\0\end{pmatrix} + c\begin{pmatrix}0\\\\0\\\\1\end{pmatrix}$$
  
 **Einheitsvektoren** in x-, y- und z-Richtung:
  
-<img title="" src="Bilder\Einheitsvektoren.png" alt="Einheitsvektoren" width="300" style="zoom:150%;">
+<img title="" src="Bilder\Einheitsvektoren.png" alt="Einheitsvektoren" width="400" style="zoom:150%;">
 
 *https://www.math3d.org*
  
@@ -20,7 +24,11 @@ So können wir den **Bildpunkt** von $P$ berechnen:
  
 $$\begin{pmatrix}a'\\\\b'\\\\c'\end{pmatrix} = a\begin{pmatrix}2\\\\0\\\\1\end{pmatrix} + b\begin{pmatrix}3\\\\-2\\\\2\end{pmatrix} + c\begin{pmatrix}-3\\\\1\\\\4\end{pmatrix} = \begin{pmatrix}2a+3b-3c\\\\-2b+c\\\\a+2b+4c\end{pmatrix} = \begin{pmatrix}2&3&-3\\\\0&-2&1\\\\1&2&4\end{pmatrix} \begin{pmatrix} a\\\\b\\\\c\end{pmatrix}$$
  
-Die **Matrix** $M = \begin{pmatrix}2&3&-3\\\\0&-2&1\\\\1&2&4 \end{pmatrix}$ beschreibt die lineare Transformation.
+Die **Matrix** 
+
+$$M = \begin{pmatrix}2&3&-3\\\\0&-2&1\\\\1&2&4 \end{pmatrix}$$
+
+beschreibt die lineare Transformation.
  
 Um herauszufinden, wo ein beliebiger Vektor $\vec{v}$ nach dieser Transformation landet, multipliziert man die Matrix mit dem Vektor: $f(\vec{v}) = M \cdot \vec{v}$.
  
@@ -59,6 +67,7 @@ $$R_y(\phi) = \begin{pmatrix}\cos{\phi}&0&\sin{\phi}\\\\0&1&0\\\\-\sin{\phi}&0&\
 Um die **z-Achse**:
 
 $$R_z(\phi) = \begin{pmatrix}\cos{\phi}&-\sin{\phi}&0\\\\\sin{\phi}&\cos{\phi}&0\\\\0&0&1\end{pmatrix}$$
+
 Ein Vektor wird **um einen Winkel $\phi$ um einer der drei Richtungsachsen** rotiert. Diese Grundrotationen können kombiniert werden, um den Vektor um eine beliebige Achse zu drehen.
  
 ### Scherung
