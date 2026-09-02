@@ -1,6 +1,8 @@
-<img title="" src="Bilder\Bildschirmebene.png" alt="Bildschirmebene" width="200" style="zoom:300%;">
+<img title="" src="Bilder\Bildschirmebene.png" alt="Bildschirmebene" width="600" style="zoom:300%;">
 
 *Bild selber in OneNote gezeichnet*
+
+<br>
 
 **$O$: Ursprung**
 
@@ -58,7 +60,7 @@ $$t = \frac{d}{d + \vec{MP} \cdot \vec{n}}$$
 
 Dieser $t$-Wert kann man in die Geradengleichung einsetzen, um die Koordinaten des Bildpunkts $B$ zu bestimmen.
 
-Wir können auch die Werte von $x$ und $y$ berechnen, um die Koordinaten des Bildpunktes in der 2D-Ebene zu finden. Wir müssen dafür die Gleichung skalar mit $\vec{u}$ bzw. mit $\vec{v}$:
+Wir können auch die Werte von $x$ und $y$ berechnen, um die Koordinaten des Bildpunktes in der 2D-Ebene zu finden. Wir müssen dafür die Gleichung skalar mit $\vec{u}$ bzw. mit $\vec{v}$ multiplizieren:
 
 $$-d \cdot \vec{n} \cdot \vec{u} + t \cdot (d \cdot \vec{n} \cdot \vec{u} + \vec{MP} \cdot \vec{u}) = x \cdot \vec{u} \cdot \vec{u} + y \cdot \vec{v} \cdot \vec{u}$$
 
