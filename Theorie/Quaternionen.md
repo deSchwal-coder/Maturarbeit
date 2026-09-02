@@ -64,7 +64,7 @@ Eine Quaternion $p = xi + yj + zk$, **deren Realteil 0 ist**, wird als reine Qua
 
 ### Einheitsquaternion
 
-Eine Quaternion, deren Betrag 1 ist, heisst Einheitsquaternion. Die Menge aller Einheitsquaternionen ist eine **Sphäre im vierdimensionalen Raum $\mathbb{R^4}$** (alle Punkte liegen in einem Abstand von 1 vom Ursprung). Die normierte Form der Quaternion $q$ (der Betrag von $q$ wird auf 1 gesetzt) ist:
+Eine Quaternion, deren Betrag 1 ist, heisst Einheitsquaternion. Die Menge aller Einheitsquaternionen ist eine **Sphäre im vierdimensionalen Raum $\mathbb{R^4}$**, da alle Vektoren die Länge 1 vom Abstand haben. Eine solche Sphäre wird auch als **"3-Sphäre"** bezeichnet, da die Oberfläche dreidimensional wäre (im weiteren Sinne gilt die Sphäre einer 3D-Kugel als eine **"2-Sphäre"**). Die normierte Form der Quaternion $q$ (der Betrag von $q$ wird auf 1 gesetzt) ist:
 
 $$\frac{q}{|q|} = \frac{w}{|q|} + \frac{x}{|q|}i + \frac{y}{|q|}j + \frac{z}{|q|}k$$
 

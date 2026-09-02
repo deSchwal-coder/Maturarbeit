@@ -56,4 +56,6 @@ Wenn man mit Eulerwinkel arbeitet, kann ein Phänomen namens **Gimbal Lock** auf
 
 Ein **Gimbalsystem** (auch genannt als eine kardanische Aufstellung), besteht aus **drei drehbaren und ineinander verschachtelten Ringen**, die ein im Zentrum befestigtes Objekt (in obrigen Bild ein Flugzeug) ermöglichen, sich im Raum frei zu drehen. Die Drehungen der Ringe entsprechen die Eulerwinkel für die Lage des Flugzeugs: Der rote Ring  gibt den **Gierwinkel** (Drehung um die z-Achse) an, der güne Ring den **Nickwinkel** (Drehung um die y-Achse) und der blaue Ring den **Rollwinkel** (Drehung um die x-Achse).
 
-Wenn aber der grüne Ring das Flugzeug um 90 Grad dreht, sodass es entweder nach oben oder nach unten schaut, überlappen sich dann die Rotationen des roten und des blauen Rings. Zwei der drei Ringe rotieren also das Flugzeug um dieselbe Achse. 
+Wenn nun der grüne Ring das Flugzeug um 90 Grad dreht, sodass es entweder nach oben oder nach unten schaut, überlappen sich dann die Rotationen des roten und des blauen Rings. Zwei der drei Ringe rotieren also das Flugzeug um dieselbe Achse. 
+
+**$\rightarrow$ Ein Freiheitsgrad geht verloren!**

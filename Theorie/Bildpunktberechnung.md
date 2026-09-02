@@ -1,0 +1,71 @@
+<img title="" src="Bilder\Bildschirmebene.png" alt="Bildschirmebene" width="200" style="zoom:300%;">
+
+*Bild selber in OneNote gezeichnet*
+
+**$O$: Ursprung**
+
+**$P$: beliebiger Punkt, der auf die Bildschirmebene projiziert wird**
+
+**$A$: Augenpunkt**
+
+**$M$: Mittelpunkt der Bildschirmebene**
+
+**$d$: Abstand zwischen M und A (in Richtung von $\vec{n}$)**
+
+**$\vec{n}$: Normalvektor zur Bildschirmebene**
+
+**$\vec{u}, \vec{v}$: Einheitsvektoren der Bildschirmebene (stehen senkrecht zueinander)**
+
+**$g$: Gerade, die durch $A$ und $P$ verläuft (Sehstral von A)**
+
+**$B$: Bildpunkt von $P$**
+
+<br>
+
+Gleichung der Gerade $g$ mit Ortsvektor $\vec{OA}$ und Richtungsvektor $\vec{AP}$:
+
+$$\vec{r} = \vec{OA} + t \cdot \vec{AP}$$
+
+$\vec{OA}$ und $\vec{AP}$ können durch $M$ ausgedrückt werden.
+
+$$\vec{OA} = \vec{OM} - d \cdot \vec{n}$$
+
+$$\vec{AP} = d \cdot \vec{n} + \vec{MP}$$
+
+$$\Rightarrow \vec{r} = \vec{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP})$$
+
+<br>
+
+Gleichung der Ebene, die durch $M$, $\vec{u}$ und $\vec{v}$ gespannt wird:
+
+$$\vec{r} = \vec{OM} + x \cdot \vec{u} + y \cdot \vec{v}$$
+
+Der Schnittpunkt der Geraden $g$ und der Ebene ist der Bildpunkt $B$:
+
+$$\vec{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP}) = \vec{OM} + x \cdot \vec{u} + y \cdot \vec{v}$$
+
+$$-d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP}) = x \cdot \vec{u} + y \cdot \vec{v}$$
+
+Nun multipliziert man beide Seiten der Gleichung skalar mit $\vec{n}$:
+
+$$-d \cdot \vec{n} \cdot \vec{n} + t \cdot (d \cdot \vec{n} \cdot \vec{n} + \vec{MP} \cdot \vec{n}) = x \cdot \vec{u} \cdot \vec{n} + y \cdot \vec{v} \cdot \vec{n}$$
+
+Diese Gleichung kann man vereinfachen, da $\vec{n} \cdot \vec{n} = 1$ ist und $\vec{n}$ senkrecht zu $\vec{v}$ und $\vec{u}$ steht.
+
+$$-d + t \cdot (d + \vec{MP} \cdot \vec{n}) = 0$$
+
+$$t = \frac{d}{d + \vec{MP} \cdot \vec{n}}$$
+
+Dieser $t$-Wert kann man in die Geradengleichung einsetzen, um die Koordinaten des Bildpunkts $B$ zu bestimmen.
+
+Wir können auch die Werte von $x$ und $y$ berechnen, um die Koordinaten des Bildpunktes in der 2D-Ebene zu finden. Wir müssen dafür die Gleichung skalar mit $\vec{u}$ bzw. mit $\vec{v}$:
+
+$$-d \cdot \vec{n} \cdot \vec{u} + t \cdot (d \cdot \vec{n} \cdot \vec{u} + \vec{MP} \cdot \vec{u}) = x \cdot \vec{u} \cdot \vec{u} + y \cdot \vec{v} \cdot \vec{u}$$
+
+$$x = t \cdot \vec{MP} \cdot \vec{u}$$
+
+<br>
+
+$$-d \cdot \vec{n} \cdot \vec{v} + t \cdot (d \cdot \vec{n} \cdot \vec{v} + \vec{MP} \cdot \vec{v}) = x \cdot \vec{u} \cdot \vec{v} + y \cdot \vec{v} \cdot \vec{v}$$
+
+$$y = t \cdot \vec{MP} \cdot \vec{v}$$

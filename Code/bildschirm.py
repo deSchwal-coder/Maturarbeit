@@ -5,6 +5,11 @@ class Bildschirmebene:
         self.M = M # Ebenemittelpunkt
         self.U = U # Eineitsvektor
         self.V = V # Einheitsvektor
+        if not np.linalg.norm(U) == 1 or not np.linalg.norm(V) == 1:
+            raise ValueError("U und V müssen beide Einheitsvektoren sein!")
+        if np.dot(U, V) != 0:
+            print(np.dot(U, V))
+            raise ValueError("U und V müssen senkrecht zueinander stehen!")
         self.N = -np.cross(U, V) # Normalvektor zur Ebene
         self.N = self.N / np.linalg.norm(self.N)
 
@@ -13,20 +18,11 @@ class Bildschirmebene:
         
     def bildpunkt(self, P: np.array):
         # Berechnet den Bildpunkt B, der als der Schnittpunkt des Sehstrahls von A nach P und der Bildschirmebene definiert ist.
-        # Siehe Code\Erklärungen\Bildpunktberechnung.md für die Herleitung der Formel
+        # Siehe Theorie\Bildpunktberechnung.md für die Herleitung der Formel
         M_P = P - self.M
+        M_A = P - self.A
+        if np.dot(M_P, self.N) < 0 or np.linalg.norm(M_A) > 7: # Wenn der Punkt "hinter" der Ebene liegt oder wenn der Punkt zu weit vom Augenpunkt entfernt ist.
+            return None
         t = self.d / (self.d + np.dot(M_P, self.N))
-        B = self.M - self.d*self.N + t * (self.d*self.N + M_P)
-        M_B = B - self.M
-        x, y = np.dot(M_B, self.U), np.dot(M_B, self.V)
+        x, y = np.dot(t, np.dot(M_P, self.U)), np.dot(t, np.dot(M_P, self.V))
         return np.array([x, y])
-        
-
-
-    
-def richtungsvektor(punkt1: np.array, punkt2: np.array): # Gibt den Richtungsvektor einer Gerade durch zwei Puntke
-    verbindung = np.array(punkt2 - punkt1)
-    betrag = np.linalg.norm(verbindung)
-    return verbindung / betrag
-
-
