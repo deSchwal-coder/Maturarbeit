@@ -25,7 +25,6 @@ fig.set_figheight(5)
 for x, y in kanten:
     p1, p2 = bildpunkte[x], bildpunkte[y]
     if p1 is None and p2 is None:
-        print("bro")
         pass
     elif p2 is None:
         ax.plot(p1[0], p1[1])
