@@ -5,7 +5,7 @@
 Betreut durch **Michael Anderegg**
 
 ## Thema
-**3D-Graifken**, also die Darstellungen von Objekten und Szenen im dreidimensionalen Raum, sind in der heutigen Zeit allgegenwärtig, sei es in Form von Bildern, Videos oder Spielen.
+**3D-Grafiken**, also die Darstellungen von Objekten und Szenen im dreidimensionalen Raum, sind in der heutigen Zeit allgegenwärtig, sei es in Form von Bildern, Videos oder Spielen.
 Doch wie die Geometrie hinter diesen erst ermöglicht wird, geht auf **Überlegungen und Berechnungen in der Mathematik** zurück.
 
 ## Ziel der Arbeit:
