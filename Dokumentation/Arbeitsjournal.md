@@ -360,7 +360,8 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
     - Die Punkte in der 3D-Landschaft (landschaft.py) auf eine 2D-Ebene (bildschirm.py)projiziert
     - Eulerwinkel- und Quaternionklassen erweitert (eulerwinkel.py, quaternion.py)
     - So sieht der Bildschirm momentan aus:
-    <img title="" src="Bilder\Screenschot_Bild.png" alt="Sim" width="100" style="zoom:300%;">
+
+    <img title="" src="Bilder\Screenschot_Bild.png" alt="Sim" width="500" style="zoom:300%;">
 
 - **Gimbal-Lock Problem angeschaut**
 
