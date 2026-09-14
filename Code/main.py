@@ -1,26 +1,52 @@
 # Source-code für die 3D-Simulation
 from quaternion import Quaternion
 from eulerwinkel import Eulerwinkel, elementarmatrix
-from landschaft import Landschaft, punkte, kanten, achsen
+from landschaft import Landschaft, punkte, kanten, achsen, bildschirm
 from bildschirm import Bildschirmebene
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.axes
+import sys
 
-bildschirm = Bildschirmebene(np.array([6, -2, 2]), np.array([1, 0, 0]), np.array([0, 0, 1]))
+bildschirm = Bildschirmebene(bildschirm[0], bildschirm[1], bildschirm[2], bildschirm[3][0], bildschirm[3][1], bildschirm[3][2])
 bildpunkte = []
 for p in punkte:
     bildpunkte.append(bildschirm.bildpunkt(p))
-
-O = bildschirm.bildpunkt(np.array([0, 0, 0]))
-# X = bildschirm.bildpunkt(np.array([2, 0, 0]))
-# Y = bildschirm.bildpunkt(np.array([0, 2, 0]))
-# Z = bildschirm.bildpunkt(np.array([0, 0, 2]))
+    print(bildschirm.bildpunkt(p))
+O = bildschirm.bildpunkt(achsen[0])
+X = bildschirm.bildpunkt(achsen[1])
+Y = bildschirm.bildpunkt(achsen[2])
+Z = bildschirm.bildpunkt(achsen[3])
 
 plt.style.use("default")
 fig, ax = plt.subplots()
-fig.set_figwidth(8)
-fig.set_figheight(5)
+fig.set_figwidth(6)
+fig.set_figheight(6)
+
+# Löscht die Standard-keybindings von matplotlib
+fig.canvas.mpl_disconnect(fig.canvas.manager.key_press_handler_id)
+
+# Steuerung
+def press(event):
+    sys.stdout.flush()
+    if event.key == 'w':
+        print("oben")
+    if event.key == 's':
+        print("unten")
+    if event.key == 'a':
+        print("links")
+    if event.key == 'd':
+        bildschirm.M[0] = bildschirm.M[0] + 1
+        print(bildschirm.M)
+    if event.key == 'left':
+        print("Drehung")
+    if event.key == 'right':
+        print("Drehung")
+
+cid = fig.canvas.mpl_connect("key_press_event", press)
+ax.axline(xy1=O, xy2=X, slope=None, color='black')
+ax.axline(xy1=O, xy2=Y, color='black')
+ax.axline(xy1=O, xy2=Z, color='black')
 
 for x, y in kanten:
     p1, p2 = bildpunkte[x], bildpunkte[y]
@@ -35,11 +61,9 @@ for x, y in kanten:
     else:
         ax.plot([p1[0], p2[0]], [p1[1], p2[1]], '-o')
 
-# ax.plot([O[0], O[1]])
-
-
 ax.set_title("Landschaft")
-ax.axis('equal')
-ax.grid(True)
+ax.set_xlim(-0.5, 0.5)
+ax.set_ylim(-0.5, 0.5)
+ax.grid(False)
 
 plt.show()

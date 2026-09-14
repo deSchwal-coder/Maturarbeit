@@ -368,15 +368,19 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - **Buch: "Visualizing Quaternions" von Andrew J. Hanson angeschaut**
     - Ich hatte vor, das Buch aus der ETH-Bibliothek auszuleihen, doch ich habe es auch als pdf-Datei im Internet gefunden und unter *Theorie\Visualizing_Quaternions_AJ_Hanson.pdf* gespeichert.
 
+## 09.08.26
+**Besprechung verpasst $\rightarrow$ auf den 14.08 verschoben**
 
-## Datum
+## 29.08 – 14.09.26
 
-`Zeit: ...`
+`Zeit: Im Durchschnitt 20 bis 70 Minuten pro Tag`
 
 ### Quellen:
 
-–
+- "Visualizing Quaternions" von Andrew J. Hanson
 
 ### Was habe ich gemacht / Notitzen:
 
-...
+- **Theorienotitzen weitergeführt (fast fertig)**
+
+- ...

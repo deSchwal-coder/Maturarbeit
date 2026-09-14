@@ -1,28 +1,36 @@
 import numpy as np
 
 class Bildschirmebene:
-    def __init__(self, M: np.array, U: np.array, V: np.array):
+    def __init__(self, M: np.array, U: np.array, V: np.array, d: int, breite: int, hoehe: int):
         self.M = M # Ebenemittelpunkt
         self.U = U # Eineitsvektor
         self.V = V # Einheitsvektor
-        if not np.linalg.norm(U) == 1 or not np.linalg.norm(V) == 1:
+        if not np.isclose(np.linalg.norm(U), 1) or not np.isclose(np.linalg.norm(V), 1): 
+            # Überprüft die Beträge von U und V: np.isclose wird statt 'betrag == 1' verwendet, sodass float-Zahlen wie 0.9999999999 auch als 1 akzeptiert werden 
             raise ValueError("U und V müssen beide Einheitsvektoren sein!")
-        if np.dot(U, V) != 0:
+        if not np.isclose(np.dot(U, V), 0):
+            # Überprüft, ob U und V senkrecht zueinander stehen
             print(np.dot(U, V))
             raise ValueError("U und V müssen senkrecht zueinander stehen!")
         self.N = -np.cross(U, V) # Normalvektor zur Ebene
         self.N = self.N / np.linalg.norm(self.N)
 
-        self.d = 1 # Distanz zwischen dem Ebenemittelpunkt M und dem Augenpunkt A
+        self.d = d # Distanz zwischen dem Ebenemittelpunkt M und dem Augenpunkt A
         self.A = self.M - self.N*self.d
+        
+        self.breite = breite # Bildschirmbreite
+        self.hoehe = hoehe   # Bildschirmhöhe
         
     def bildpunkt(self, P: np.array):
         # Berechnet den Bildpunkt B, der als der Schnittpunkt des Sehstrahls von A nach P und der Bildschirmebene definiert ist.
-        # Siehe Theorie\Bildpunktberechnung.md für die Herleitung der Formel
+        # Siehe Theorie\Bildpunktberechnung.md für die Herleitung der Formel für t
         M_P = P - self.M
-        M_A = P - self.A
-        if np.dot(M_P, self.N) < 0 or np.linalg.norm(M_A) > 7: # Wenn der Punkt "hinter" der Ebene liegt oder wenn der Punkt zu weit vom Augenpunkt entfernt ist.
+        if self.d + np.dot(M_P, self.N) <= 0: # Wenn der Punkt "hinter" der Auge liegt 
             return None
+        
         t = self.d / (self.d + np.dot(M_P, self.N))
-        x, y = np.dot(t, np.dot(M_P, self.U)), np.dot(t, np.dot(M_P, self.V))
+        x, y = t * np.dot(M_P, self.U), t * np.dot(M_P, self.V)
+        if abs(x) > self.breite / 2 or abs(y) > self.hoehe / 2: # Wenn der Bildpunkt ausserhalb der Bildschrimgrenzen liegt
+            return None
+
         return np.array([x, y])

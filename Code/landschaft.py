@@ -21,3 +21,10 @@ kanten = np.array([ # Die Zahlen sind die Indexe des Punkt-Arrays.
 achsen = np.array([ # Koordinatenachsen
     [0, 0, 0], [2, 0, 0], [0, 2, 0], [0, 0, 2]
 ])
+
+bildschirm = np.array([
+    [-2, -5, 2], # Bildschirmmittelpunkt M
+    [1, 0, 0], # Einheitsvektor U
+    [0, 0, 1], # Einheitsvektor V
+    [1, 6, 6] # [Distanz d zwischen Auge und Bildschirm, Bildschirmbreite, Bildschirmhöhe]
+])
