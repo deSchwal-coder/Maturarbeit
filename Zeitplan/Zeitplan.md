@@ -22,14 +22,20 @@
 
 - Ende August: Abgabe des **definitiven Titels**
 
-- Bis zu den Herbstferien (8.10.26): **Abgabe Probekapitel**
-
 - **Simulation fertig programmiert**
 
+- In den Herbstferien: Probekapitel schreiben, Code fertig, Effizienz der Simulation prüfen
+
 - falls die Zeit noch reicht: Raytracing ins Programm einbauen
+
+- Bis nach den Herbstferien: **Abgabe Probekapitel**
 
 ### Bis zum 3. Januar 2027 (Ende Weihnachtsferien):
 
 - Arbeit fertig geschrieben
 
+- Arbeit zusammen mit Endprodukt, Dokumentation abgeschickt
+
 ### 5. Januar 2027: Abgabe Maturarbeit
+
+### 20. Januar 2027: Präsentation

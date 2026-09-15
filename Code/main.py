@@ -27,7 +27,7 @@ fig.set_figheight(6)
 fig.canvas.mpl_disconnect(fig.canvas.manager.key_press_handler_id)
 
 # Steuerung
-def press(event):
+def klick(event):
     sys.stdout.flush()
     if event.key == 'w':
         print("oben")
@@ -36,14 +36,14 @@ def press(event):
     if event.key == 'a':
         print("links")
     if event.key == 'd':
-        bildschirm.M[0] = bildschirm.M[0] + 1
+        print("rechts")
         print(bildschirm.M)
     if event.key == 'left':
         print("Drehung")
     if event.key == 'right':
         print("Drehung")
 
-cid = fig.canvas.mpl_connect("key_press_event", press)
+cid = fig.canvas.mpl_connect("key_press_event", klick) # bindet die "klick"-Funktion mit dem Ereignis "key_press_event" von matplotlib
 ax.axline(xy1=O, xy2=X, slope=None, color='black')
 ax.axline(xy1=O, xy2=Y, color='black')
 ax.axline(xy1=O, xy2=Z, color='black')
