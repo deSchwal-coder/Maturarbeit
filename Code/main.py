@@ -62,7 +62,7 @@ for x, y in kanten:
         ax.plot([p1[0], p2[0]], [p1[1], p2[1]], '-o')
 
 ax.set_title("Landschaft")
-ax.set_xlim(-0.5, 0.5)
+ax.set_xlim(-0.5, 0.5) # Setzt die x- und y-Grenzen für die matplotlib-Grafik
 ax.set_ylim(-0.5, 0.5)
 ax.grid(False)
 

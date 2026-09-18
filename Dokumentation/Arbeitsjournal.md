@@ -357,11 +357,15 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 ### Was habe ich gemacht / Notitzen:
 
 - **Am Code weitergearbeitet:**
-    - Die Punkte in der 3D-Landschaft (landschaft.py) auf eine 2D-Ebene (bildschirm.py)projiziert
+    - Die Punkte in der 3D-Landschaft (landschaft.py) auf eine 2D-Ebene (bildschirm.py) projiziert
     - Eulerwinkel- und Quaternionklassen erweitert (eulerwinkel.py, quaternion.py)
     - So sieht der Bildschirm momentan aus:
 
-    <img title="" src="Bilder\Screenschot_Bild.png" alt="Sim" width="500" style="zoom:300%;">
+    <img title="" src="Bilder\Screenshot_1.png" alt="Sim" width="500" style="zoom:300%;">
+
+    - Probleme: 
+        - Bei höheren x-Werte (über 4) wirkt der Würfel entlang der y-Achse verzerrt.
+        - Jeder einzelner Punkt in der 3D-Landschaft wird auf den Bildschirm projiziert und schliesslich angezeigt.
 
 - **Gimbal-Lock Problem angeschaut**
 
@@ -373,14 +377,63 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ## 29.08 – 14.09.26
 
-`Zeit: Im Durchschnitt 20 bis 70 Minuten pro Tag`
+`Zeit: Im Durchschnitt 40 bis 70 Minuten pro Tag`
 
 ### Quellen:
 
 - "Visualizing Quaternions" von Andrew J. Hanson
 
+- Claude AI habe ich benutzt, um Fehler und Probleme im Code zu beheben, für die ich keine Lösung finden konnte.
+
 ### Was habe ich gemacht / Notitzen:
 
 - **Theorienotitzen weitergeführt (fast fertig)**
 
-- ...
+- **Code**:
+
+    - **Bildschirmgrenzen eingefügt (Breite, Höhe):** Wenn ein Bildpunkt ausserhalb dieser Grenzen liegt, wird er nicht gezeigt. Diese sollen vermeiden, dass immer alle Punkte der 3D-Landschaft (momentan ein Würfel) auf dem Bildschirm angezeigt werden. Für die **matplotlib-Grafik**, die beim Ausführen des Programms gezeigt wird, wurden auch Grenzen festgelegt, nämlich -0.5 bis 0.5 für die x- und y-Achse. Mithilfe dieser Grenzen wurden die Verzerrungen des Würfels massiv reduziert.
+
+    - **Steuerung:** Wenn die Tasten W, A, S oder D geklickt werden, erscheint mit der print-Funktion entweder ``"oben"``, ``"links"``, ``"unten"`` oder ``"rechts"``. Doch auf die matplotlib-Grafik hat das noch keinen Einfluss.
+
+<img title="" src="Bilder\Screenshot_2.png" alt="Sim" width="500" style="zoom:300%;">
+
+*Position  von M (Bildschirmmittelpunkt): $(2, -5, 2)$*
+
+
+## 14.09.26
+
+`Zeit: 40 min`
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+**Besprechung mit Herrn Anderegg:**
+
+- Noch keine Animationen in der 3D-Visualisierung, nur ein Bild wird generiert.
+    - Lösung: entweder auf pygame wechseln oder die Animationen von matplotlib verwenden
+
+- **Plan:** 
+    - Irgendwann (idealerwiese vor Ende der Herbstferien) ein Programm schreiben, das tausende von Rotationen kombiniert und durchführt. Die Rotationen werden auf unterschiedliche Arten (Eulerwinkel, Quaternionen) berechnet. DIe Laufzeiten werden dann verglichen.
+
+- **Weiteres Vorgehen:**
+    - Animationen implementieren 
+    - Objekte Drehen
+    - **Probekapitel:** Arbeitsprobe z.B. Theorieteil zu Quaternionen oder ein Programm-Teil mit Beschreibung, wie es funktioniert.
+
+- **Nächste Besprechung: 4.11.26 (nach den Herbstferien)**
+
+
+## Datum
+
+`Zeit: ...`
+
+### Quellen:
+
+–
+
+### Was habe ich gemacht / Notitzen:
+
+...

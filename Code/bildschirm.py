@@ -6,7 +6,7 @@ class Bildschirmebene:
         self.U = U # Eineitsvektor
         self.V = V # Einheitsvektor
         if not np.isclose(np.linalg.norm(U), 1) or not np.isclose(np.linalg.norm(V), 1): 
-            # Überprüft die Beträge von U und V: np.isclose wird statt 'betrag == 1' verwendet, sodass float-Zahlen wie 0.9999999999 auch als 1 akzeptiert werden 
+            # Überprüft die Beträge von U und V: np.isclose wird statt 'betrag == 1' verwendet, da die berechneten Beträge fast immer floats sein werden.
             raise ValueError("U und V müssen beide Einheitsvektoren sein!")
         if not np.isclose(np.dot(U, V), 0):
             # Überprüft, ob U und V senkrecht zueinander stehen
