@@ -4,66 +4,54 @@ from eulerwinkel import Eulerwinkel, elementarmatrix
 from landschaft import Landschaft, punkte, kanten, achsen, bildschirm
 from bildschirm import Bildschirmebene
 import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.axes
+import pygame
 import sys
+
+def convert(koordinaten):
+    # wandelt die Bildschirmkoordinaten (Ursprung in der Mitte) in pygame-Koordinaten um
+    return tuple([(koordinaten[0] + bildschirm.breite/2) * skal, (-koordinaten[1] + bildschirm.hoehe/2) * skal])
 
 bildschirm = Bildschirmebene(bildschirm[0], bildschirm[1], bildschirm[2], bildschirm[3][0], bildschirm[3][1], bildschirm[3][2])
 bildpunkte = []
+skal = 100 # skaliert den Bildschirm
 for p in punkte:
     bildpunkte.append(bildschirm.bildpunkt(p))
-    print(bildschirm.bildpunkt(p))
+print(bildpunkte)
 O = bildschirm.bildpunkt(achsen[0])
 X = bildschirm.bildpunkt(achsen[1])
 Y = bildschirm.bildpunkt(achsen[2])
 Z = bildschirm.bildpunkt(achsen[3])
 
-plt.style.use("default")
-fig, ax = plt.subplots()
-fig.set_figwidth(6)
-fig.set_figheight(6)
+pygame.init()
 
-# Löscht die Standard-keybindings von matplotlib
-fig.canvas.mpl_disconnect(fig.canvas.manager.key_press_handler_id)
+display = pygame.display.set_mode((bildschirm.breite * skal, bildschirm.hoehe * skal))
+pygame.display.set_caption("Landschaft")
 
-# Steuerung
-def klick(event):
-    sys.stdout.flush()
-    if event.key == 'w':
-        print("oben")
-    if event.key == 's':
-        print("unten")
-    if event.key == 'a':
-        print("links")
-    if event.key == 'd':
-        print("rechts")
-        print(bildschirm.M)
-    if event.key == 'left':
-        print("Drehung")
-    if event.key == 'right':
-        print("Drehung")
+clock = pygame.time.Clock()
+fps = 60
+run = True
+while run:
+    # pygame.draw.lines(display, (255, 0, 0), False, [O, X], width=2)
+    # pygame.draw.line(display, (255, 0, 0), O, Y, width=2)
+    # pygame.draw.line(display, (255, 0, 0), O, Z, width=2)
+    
+    for kante in kanten:
+        p1 = bildpunkte[kante[0]]
+        p2 = bildpunkte[kante[1]]
+        if p1 is None or p2 is None:
+            continue
+        pygame.draw.line(display, (255, 0, 0), convert(p1), convert(p2), width=2)
+    
+    for x in range(7): # Gitter
+        pygame.draw.line(display, (128, 128, 128), (0, x*skal), (600, x*skal), width=1)
+        pygame.draw.line(display, (128, 128, 128), (x*skal, 0), (x*skal, 600), width=1)
+    
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            run = False
+        if event.type == pygame.K_0:
+            bildschirm.M[0] += 1
 
-cid = fig.canvas.mpl_connect("key_press_event", klick) # bindet die "klick"-Funktion mit dem Ereignis "key_press_event" von matplotlib
-ax.axline(xy1=O, xy2=X, slope=None, color='black')
-ax.axline(xy1=O, xy2=Y, color='black')
-ax.axline(xy1=O, xy2=Z, color='black')
-
-for x, y in kanten:
-    p1, p2 = bildpunkte[x], bildpunkte[y]
-    if p1 is None and p2 is None:
-        pass
-    elif p2 is None:
-        ax.plot(p1[0], p1[1])
-        print("p2 = None", p1, p2)
-    elif p1 is None:
-        ax.plot(p2[0], p2[1])
-        print("p1 = None", p1, p2)
-    else:
-        ax.plot([p1[0], p2[0]], [p1[1], p2[1]], '-o')
-
-ax.set_title("Landschaft")
-ax.set_xlim(-0.5, 0.5) # Setzt die x- und y-Grenzen für die matplotlib-Grafik
-ax.set_ylim(-0.5, 0.5)
-ax.grid(False)
-
-plt.show()
+    pygame.display.flip()
+    
+pygame.quit()

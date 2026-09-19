@@ -23,8 +23,8 @@ achsen = np.array([ # Koordinatenachsen
 ])
 
 bildschirm = np.array([
-    [2, -5, 2], # Bildschirmmittelpunkt M
+    [2, -10, 4], # Bildschirmmittelpunkt M
     [1, 0, 0], # Einheitsvektor U
     [0, 0, 1], # Einheitsvektor V
-    [1, 6, 6] # [Distanz d zwischen Auge und Bildschirm, Bildschirmbreite, Bildschirmhöhe]
+    [6, 6, 6] # [Distanz d zwischen Auge und Bildschirm, Bildschirmbreite, Bildschirmhöhe]
 ])
