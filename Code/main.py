@@ -12,11 +12,10 @@ def convert(koordinaten):
     return tuple([(koordinaten[0] + bildschirm.breite/2) * skal, (-koordinaten[1] + bildschirm.hoehe/2) * skal])
 
 bildschirm = Bildschirmebene(bildschirm[0], bildschirm[1], bildschirm[2], bildschirm[3][0], bildschirm[3][1], bildschirm[3][2])
-bildpunkte = []
+
 skal = 100 # skaliert den Bildschirm
-for p in punkte:
-    bildpunkte.append(bildschirm.bildpunkt(p))
-print(bildpunkte)
+v_bildschirm = 0.5
+
 O = bildschirm.bildpunkt(achsen[0])
 X = bildschirm.bildpunkt(achsen[1])
 Y = bildschirm.bildpunkt(achsen[2])
@@ -34,10 +33,15 @@ while run:
     # pygame.draw.lines(display, (255, 0, 0), False, [O, X], width=2)
     # pygame.draw.line(display, (255, 0, 0), O, Y, width=2)
     # pygame.draw.line(display, (255, 0, 0), O, Z, width=2)
+    display.fill((0, 0, 0))
+    
+    key = pygame.key.get_pressed()
+    # Bewegung des Bildschirms
+    bildschirm.bewegen(key[pygame.K_d] - key[pygame.K_a], key[pygame.K_w] - key[pygame.K_s], key[pygame.K_SPACE] - key[pygame.K_LSHIFT], 0.05)
     
     for kante in kanten:
-        p1 = bildpunkte[kante[0]]
-        p2 = bildpunkte[kante[1]]
+        p1 = bildschirm.bildpunkt(punkte[kante[0]])
+        p2 = bildschirm.bildpunkt(punkte[kante[1]])
         if p1 is None or p2 is None:
             continue
         pygame.draw.line(display, (255, 0, 0), convert(p1), convert(p2), width=2)
@@ -49,8 +53,6 @@ while run:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
-        if event.type == pygame.K_0:
-            bildschirm.M[0] += 1
 
     pygame.display.flip()
     

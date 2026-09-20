@@ -34,3 +34,8 @@ class Bildschirmebene:
             return None
 
         return np.array([x, y])
+    
+    def bewegen(self, x, y, z, geschwindigkeit):
+        self.M[0] += x * geschwindigkeit
+        self.M[1] += y * geschwindigkeit
+        self.M[2] += z * geschwindigkeit
