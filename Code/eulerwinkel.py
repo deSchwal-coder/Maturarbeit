@@ -65,18 +65,18 @@ def elementarmatrix(achse: str, winkel_rad = float): # Definiert die Rotationsma
     if achse == "x":
         # Rotation um die x-Achse
         return np.array([[1, 0, 0],
-                            [0, c, -s],
-                            [0, s, c]])
+                        [0, c, -s],
+                        [0, s, c]])
             
     if achse == "y":
         # Rotation um die y-Achse
         return np.array([[c, 0, s],
-                            [0, 1, 0],
-                            [-s, 0, c]])
+                        [0, 1, 0],
+                        [-s, 0, c]])
             
     if achse == "z":
         # Rotation um die z-Achse
         return np.array([[c, -s, 0],
-                            [s, c, 0],
-                            [0, 0, 1]])
+                        [s, c, 0],
+                        [0, 0, 1]])
 

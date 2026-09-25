@@ -37,7 +37,11 @@ while run:
     
     key = pygame.key.get_pressed()
     # Bewegung des Bildschirms
-    bildschirm.bewegen(key[pygame.K_d] - key[pygame.K_a], key[pygame.K_w] - key[pygame.K_s], key[pygame.K_SPACE] - key[pygame.K_LSHIFT], 0.05)
+    bildschirm.bewegen(key[pygame.K_d] - key[pygame.K_a], key[pygame.K_w] - key[pygame.K_s], key[pygame.K_SPACE] - key[pygame.K_LSHIFT])
+    if key[pygame.K_RIGHT]:
+        e = Eulerwinkel("xyz", (0, 0.5, 0)).rotationsmatrix()
+        bildschirm.M = e @ bildschirm.M
+        
     
     for kante in kanten:
         p1 = bildschirm.bildpunkt(punkte[kante[0]])
