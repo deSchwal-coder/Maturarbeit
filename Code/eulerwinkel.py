@@ -1,5 +1,5 @@
 import numpy as np
-
+import konstante
 
 class Eulerwinkel:
     def __init__(self, reihenfolge: str, winkel: tuple, bogenmass: bool = False):
@@ -32,25 +32,6 @@ class Eulerwinkel:
     def dreh3(self):
         return self.sequenz[2]
     
-    def rotationsmatrix(self):
-        matrizen = []
-        for achse, winkel in self.sequenz:
-            if self.bogenmass:
-                w = winkel
-            else:
-                w = np.radians(winkel)
-            
-            if achse == "x":
-                m = matrix(np.array([1, 0, 0]), w)
-            elif achse == "y":
-                m = matrix(np.array([0, 1, 0]), w)
-            else:
-                m = matrix(np.array([0, 0, 1]), w)
-            matrizen.append(m)
-        
-        rotationsmatrix = matrizen[0] @ matrizen[1] @ matrizen[2]
-        return rotationsmatrix
-    
     def __str__(self):
         if self.bogenmass:
             einheit = "rad"
@@ -62,14 +43,17 @@ class Eulerwinkel:
     def __eq__(self, other):
         if not isinstance(other, Eulerwinkel):
             return NotImplemented
-        return np.allclose(self.rotationsmatrix(), other.rotationsmatrix())
+        return np.allclose(euler2mat(self), euler2mat(other))
 
 
 
-def matrix(achse: np.array, winkel_rad = float): # berechnet die Rotationsmatrix für eine Rotation um eine beliebige Achse und um einen beliebigen Winkel
+def rotationsmatrix(achse: np.array, winkel_rad = float): # berechnet die Rotationsmatrix für eine Rotation um eine beliebige Achse und um einen beliebigen Winkel
     x = achse[0]
     y = achse[1]
     z = achse[2]
+    
+    s = np.round(np.sin(winkel_rad), konstante.nks)
+    c = np.round(np.cos(winkel_rad), konstante.nks)
     
     # schiefsymmetrische Matrix
     K = np.array([
@@ -81,8 +65,30 @@ def matrix(achse: np.array, winkel_rad = float): # berechnet die Rotationsmatrix
     uuT = np.outer(achse, achse)
     
     # Rodrigues-Formel
-    R = np.cos(winkel_rad) * E + (1 - np.cos(winkel_rad)) * uuT + np.sin(winkel_rad) * K
+    R = c * konstante.E + (1 - c) * uuT + s * K
     return R
 
-# Einheitsmatrix
-E = np.eye(3)
+def euler2mat(eulerwinkel: Eulerwinkel):
+    matrizen = []
+    for achse, winkel in eulerwinkel.sequenz:
+        if eulerwinkel.bogenmass:
+            w = winkel
+        else:
+            w = np.radians(winkel)
+        
+        if achse == "x":
+            m = rotationsmatrix(np.array([1, 0, 0]), w)
+        elif achse == "y":
+            m = rotationsmatrix(np.array([0, 1, 0]), w)
+        else:
+            m = rotationsmatrix(np.array([0, 0, 1]), w)
+        matrizen.append(m)
+    
+    matrix = matrizen[0] @ matrizen[1] @ matrizen[2]
+    return matrix
+
+def mat2euler(matrix: np.array):
+    z = np.round(np.degrees(np.atan2(matrix[1][0], matrix[0][0])), konstante.nks)
+    y = np.round(np.degrees(-np.asin(matrix[2][0])), konstante.nks)
+    x = np.round(np.degrees(np.atan2(matrix[2][1], matrix[2][2])), konstante.nks)
+    return Eulerwinkel("zyx", (z, y, x))

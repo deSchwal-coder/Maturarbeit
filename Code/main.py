@@ -5,6 +5,7 @@ from landschaft import Landschaft, punkte, kanten, achsen, bildschirm
 from bildschirm import Bildschirmebene
 import numpy as np
 import pygame
+import konstante
 import sys
 
 def convert(koordinaten):
