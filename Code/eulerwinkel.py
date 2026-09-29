@@ -39,7 +39,14 @@ class Eulerwinkel:
                 w = winkel
             else:
                 w = np.radians(winkel)
-            matrizen.append(elementarmatrix(achse, w))
+            
+            if achse == "x":
+                m = matrix(np.array([1, 0, 0]), w)
+            elif achse == "y":
+                m = matrix(np.array([0, 1, 0]), w)
+            else:
+                m = matrix(np.array([0, 0, 1]), w)
+            matrizen.append(m)
         
         rotationsmatrix = matrizen[0] @ matrizen[1] @ matrizen[2]
         return rotationsmatrix
@@ -56,27 +63,26 @@ class Eulerwinkel:
         if not isinstance(other, Eulerwinkel):
             return NotImplemented
         return np.allclose(self.rotationsmatrix(), other.rotationsmatrix())
-    
-    
-def elementarmatrix(achse: str, winkel_rad = float): # Definiert die Rotationsmatrizen für Rotationen um die Grundachsen
-    nks = 15 # Anzahl Nachkommastellen, auf die gerundet wird.
-    c = np.round(np.cos(winkel_rad), nks)
-    s = np.round(np.sin(winkel_rad), nks)
-    if achse == "x":
-        # Rotation um die x-Achse
-        return np.array([[1, 0, 0],
-                        [0, c, -s],
-                        [0, s, c]])
-            
-    if achse == "y":
-        # Rotation um die y-Achse
-        return np.array([[c, 0, s],
-                        [0, 1, 0],
-                        [-s, 0, c]])
-            
-    if achse == "z":
-        # Rotation um die z-Achse
-        return np.array([[c, -s, 0],
-                        [s, c, 0],
-                        [0, 0, 1]])
 
+
+
+def matrix(achse: np.array, winkel_rad = float): # berechnet die Rotationsmatrix für eine Rotation um eine beliebige Achse und um einen beliebigen Winkel
+    x = achse[0]
+    y = achse[1]
+    z = achse[2]
+    
+    # schiefsymmetrische Matrix
+    K = np.array([
+        [0, -z, y],
+        [z, 0, -x],
+        [-y, x, 0]])
+    
+    # dyadisches Produkt
+    uuT = np.outer(achse, achse)
+    
+    # Rodrigues-Formel
+    R = np.cos(winkel_rad) * E + (1 - np.cos(winkel_rad)) * uuT + np.sin(winkel_rad) * K
+    return R
+
+# Einheitsmatrix
+E = np.eye(3)
