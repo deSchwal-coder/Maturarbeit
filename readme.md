@@ -15,11 +15,12 @@ Dabei muss ich auf die folgenden Bedingungen achten:
 
 - Das Programm soll **selber** die Lage von sämtlichen dreidimensionalen Formen sowie deren Änderungen im Raum (hauptsächlich in Form von Translationen und Rotationen) möglichst präzis berechnen und darstellen können.
 
-- Für die geometrischen Berechnungen werden zwei Ansätze verwendet und verglichen:
-	- **Eulerwinkel und 3x3-Matrizen**
+- Für die geometrischen Berechnungen werden sämtliche Ansätze verwendet und verglichen:
+	- **3x3-Matrizen**
+	- **Eulerwinkel**
 	- **Quaternionen**
 
-- Es wird höchstwahrscheinlich mit Python mithilfe der Bibliothek **"matplotlib"** programmiert.
+- Für die Animationen und Steuerung wird **pygame** verwendet.
 
 - Auf die spezifischen 3D-Funktionen (von matplotlib), die die eigentlichen Berechnungen und Projektionen selber durchführen, wird verzichtet.
 

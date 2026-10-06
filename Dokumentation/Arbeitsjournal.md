@@ -426,7 +426,7 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 - **Nächste Besprechung: 4.11.26 (nach den Herbstferien)**
 
 
-## Datum
+## 14.09.26 – 11.10.26 
 
 `Zeit: ...`
 
@@ -436,4 +436,11 @@ Ordner in Obsidian erstellt, um später meine Notizen zu Quaternionen elektronis
 
 ### Was habe ich gemacht / Notitzen:
 
-...
+- **Code:**
+    - ...
+
+- **Probekapitel**
+    - ...
+
+- **Theorie**
+    - ...

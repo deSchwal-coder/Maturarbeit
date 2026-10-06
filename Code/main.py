@@ -1,64 +1,105 @@
 # Source-code für die 3D-Simulation
-from quaternion import Quaternion
-from eulerwinkel import Eulerwinkel, elementarmatrix
-from landschaft import Landschaft, punkte, kanten, achsen, bildschirm
-from bildschirm import Bildschirmebene
+import konstante
+from mathematik import *
+from landschaft import *
+from bildschirm import Bildschirmflaeche
 import numpy as np
 import pygame
-import konstante
 import sys
 
-def convert(koordinaten):
-    # wandelt die Bildschirmkoordinaten (Ursprung in der Mitte) in pygame-Koordinaten um
-    return tuple([(koordinaten[0] + bildschirm.breite/2) * skal, (-koordinaten[1] + bildschirm.hoehe/2) * skal])
+def gitter(display):
+    for x in range(7):
+        pygame.draw.line(display, konstante.grau, (0, x*konstante.skal), (600, x*konstante.skal), width=1)
+        pygame.draw.line(display, konstante.grau, (x*konstante.skal, 0), (x*konstante.skal, 600), width=1)
 
-bildschirm = Bildschirmebene(bildschirm[0], bildschirm[1], bildschirm[2], bildschirm[3][0], bildschirm[3][1], bildschirm[3][2])
+STEUERUNG_BILDSCHIRMFLAECHE = { # (Index des Bewegungsvektors, )
+    pygame.K_d: (0, +1), pygame.K_a: (0, -1),
+    pygame.K_w: (1, +1), pygame.K_s: (1, -1),
+    pygame.K_SPACE: (2, +1), pygame.K_LSHIFT: (2, -1),
+}
 
-skal = 100 # skaliert den Bildschirm
-v_bildschirm = 0.5
+STEUERUNG_OBJEKT = {
+    pygame.K_l: (0, +1), pygame.K_j: (0, -1),
+    pygame.K_i: (1, +1), pygame.K_k: (1, -1),
+    pygame.K_u: (2, +1), pygame.K_h: (2, -1),
+}
 
-O = bildschirm.bildpunkt(achsen[0])
-X = bildschirm.bildpunkt(achsen[1])
-Y = bildschirm.bildpunkt(achsen[2])
-Z = bildschirm.bildpunkt(achsen[3])
+def richtung_aus_tasten(key, steuerung, geschwindigkeit):
+    bewegung = np.zeros(3)
+    for taste, (achse, vorzeichen) in steuerung.items():
+        if key[taste]:
+            bewegung[achse] += vorzeichen
+    norm = np.linalg.norm(bewegung)
+    if norm > 0:
+        bewegung *= geschwindigkeit / norm
+    return bewegung
+
+bildschirm_fl = Bildschirmflaeche(konstante.A, konstante.x, konstante.z, konstante.d, konstante.breite, konstante.hoehe)
+print(bildschirm_fl.M, bildschirm_fl.A)
+objekt = Objekt(flugzeug, np.array([2.5, 0.0, 0.0]), konstante.x, konstante.y, konstante.z)
+objekt2 = Objekt(wuerfel, np.array([0.5, 0.5, 0.5]), konstante.x, konstante.y, konstante.z)
+achsen = Objekt(koordinaten_achsen, np.array([0, 0, 0]), konstante.x, konstante.y, konstante.z)
+
+modus = "quaternion"
+S = np.array([
+    [1, 0, 0, 1],
+    [0, 1, 0, 1],
+    [0, 0, 1, 1],
+    [0, 0, 0, 1]
+])
 
 pygame.init()
 
-display = pygame.display.set_mode((bildschirm.breite * skal, bildschirm.hoehe * skal))
+display = pygame.display.set_mode((bildschirm_fl.breite * konstante.skal, bildschirm_fl.hoehe * konstante.skal))
 pygame.display.set_caption("Landschaft")
 
 clock = pygame.time.Clock()
 fps = 60
 run = True
 while run:
-    # pygame.draw.lines(display, (255, 0, 0), False, [O, X], width=2)
-    # pygame.draw.line(display, (255, 0, 0), O, Y, width=2)
-    # pygame.draw.line(display, (255, 0, 0), O, Z, width=2)
-    display.fill((0, 0, 0))
-    
-    key = pygame.key.get_pressed()
-    # Bewegung des Bildschirms
-    bildschirm.bewegen(key[pygame.K_d] - key[pygame.K_a], key[pygame.K_w] - key[pygame.K_s], key[pygame.K_SPACE] - key[pygame.K_LSHIFT])
-    if key[pygame.K_RIGHT]:
-        e = Eulerwinkel("xyz", (0, 0.5, 0)).rotationsmatrix()
-        bildschirm.M = e @ bildschirm.M
-        
-    
-    for kante in kanten:
-        p1 = bildschirm.bildpunkt(punkte[kante[0]])
-        p2 = bildschirm.bildpunkt(punkte[kante[1]])
-        if p1 is None or p2 is None:
-            continue
-        pygame.draw.line(display, (255, 0, 0), convert(p1), convert(p2), width=2)
-    
-    for x in range(7): # Gitter
-        pygame.draw.line(display, (128, 128, 128), (0, x*skal), (600, x*skal), width=1)
-        pygame.draw.line(display, (128, 128, 128), (x*skal, 0), (x*skal, 600), width=1)
-    
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
+        
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_q:
+                bildschirm_fl.zurückstellen()
+    
+    key = pygame.key.get_pressed()
+    mouse = pygame.mouse.get_pressed()
+    print(bildschirm_fl.n)
+    
+    bildschirm_fl.bewegung = richtung_aus_tasten(key, STEUERUNG_BILDSCHIRMFLAECHE, konstante.geschw_b)
+        
+    if mouse[0]:
+        bildschirm_fl.rotieren(bildschirm_fl.v, np.pi/180, modus)
+    if mouse[2]:
+        bildschirm_fl.rotieren(bildschirm_fl.v, -np.pi/180, modus)
+    
+    objekt.bewegung = richtung_aus_tasten(key, STEUERUNG_OBJEKT, konstante.geschw_b)
+        
+    if key[pygame.K_2]:
+        objekt.rotieren(objekt.w, 2*np.pi/180, modus)
+    if key[pygame.K_1]:
+        objekt.rotieren(objekt.w, -2*np.pi/180, modus)
+    if key[pygame.K_4]:
+        objekt.rotieren(objekt.v, 2*np.pi/180, modus)
+    if key[pygame.K_3]:
+        objekt.rotieren(objekt.v, -2*np.pi/180, modus)
+    if key[pygame.K_6]:
+        objekt.rotieren(objekt.u, 2*np.pi/180, modus)
+    if key[pygame.K_5]:
+        objekt.rotieren(objekt.u, -2*np.pi/180, modus)
+    
+    bildschirm_fl.bewegen()
+    objekt.bewegen()
+    
+    display.fill((0, 0, 0))
+    gitter(display)
+    objekt.draw(display, bildschirm_fl, konstante.rot, 2)
+    achsen.draw(display, bildschirm_fl, konstante.weiss, 1)
 
     pygame.display.flip()
+    clock.tick(fps)
     
 pygame.quit()
