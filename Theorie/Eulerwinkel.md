@@ -110,31 +110,31 @@ $$= \begin{pmatrix} \cos\theta\cos\psi & -\cos\varphi\sin\psi + \sin\varphi\sin\
 
 Die Winkel der einzelnen Rotationen lassen sich aus dieser Matrix wieder berechnen:
 
-$$\varphi = \operatorname{atan2}(r_{32},\, r_{33})$$
+$$\varphi = \mathrm{atan2}(r_{32},\, r_{33})$$
  
 $$\theta = -\arcsin(r_{31})$$
  
-$$\psi = \operatorname{atan2}(r_{21},\, r_{11})$$
+$$\psi = \mathrm{atan2}(r_{21},\, r_{11})$$
 
-*($\operatorname{atan2}(a, \, b)$ wird statt $\arctan(\frac{a}{b})$ verwendet, damit der richtige Quadrant bestimmt wird)*
+$\mathrm{atan2}(a, b)$ wird statt $\arctan(\frac{a}{b})$ verwendet, damit der richtige Quadrant bestimmt wird)
 
-Wenn nun **der mittlere Drehwinkel ( $\theta$ ) 90° ergibt**, vereinfacht sich die Matrix $R$ zu:
+Wenn nun **der mittlere Drehwinkel ($\theta$) 90° ergibt**, vereinfacht sich die Matrix $R$ zu:
 
 $$\begin{pmatrix} 0 & -\cos\varphi\sin\psi + \sin\varphi\cos\psi & \sin\varphi\sin\psi + \cos\varphi\cos\psi \\\\ 0 & \cos\varphi\cos\psi + \sin\varphi\sin\psi & -\sin\varphi\cos\psi + \cos\varphi\sin\psi \\\\ -1 & 0 & 0 \end{pmatrix}$$
  
 $$= \begin{pmatrix} 0 & \sin(\varphi-\psi) & \cos(\varphi-\psi) \\\\ 0 & \cos(\varphi-\psi) & -\sin(\varphi-\psi) \\\\ -1 & 0 & 0 \end{pmatrix}$$
 
-$$(\text{Additionstheorem:} \sin(a-b) = \sin a\cdot\cos b - \cos a\cdot\sin b | \cos(a-b) = \cos a\cdot\cos b + \sin a\cdot\sin b)$$
+$$(\text{Additionstheorem: } \sin(a-b) = \sin a\cdot\cos b - \cos a\cdot\sin b | \cos(a-b) = \cos a\cdot\cos b + \sin a\cdot\sin b)$$
 
 Die Werte der Matrix hängen nur von der **Differenz $\varphi-\psi$** und nicht einzeln von $\varphi$ und $\psi$ ab. Wenn $\varphi$ und $\psi$ um denselben Betrag erhöht werden, ergibt sich dieselbe Rotation (Verlust eines Freiheitsgrades).
 
 Beim **Extrahieren der Eulerwinkel** stösst man auch auf ein Problem. Für $\theta$ erhält man immer noch eindeutig 90°, doch die beiden anderen Winkel sind nicht mehr bestimmbar:
  
-$$\varphi = \operatorname{atan2}(r_{32},\, r_{33}) = \operatorname{atan2}(0,\, 0) \qquad \psi = \operatorname{atan2}(r_{21},\, r_{11}) = \operatorname{atan2}(0,\, 0)$$
+$$\varphi = \mathrm{atan2}(r_{32},\, r_{33}) = \text{atan2}(0,\, 0) \qquad \psi = \mathrm{atan2}(r_{21},\, r_{11}) = \mathrm{atan2}(0,\, 0)$$
 
 Beide Ausdrücke sind **nicht definiert**. Aus der Matrix lässt sich nur noch die Differenz ablesen:
  
-$$\varphi - \psi = \operatorname{atan2}(r_{12},\, r_{22})$$
+$$\varphi - \psi = \text{atan2}(r_{12},\, r_{22})$$
 
 Es gibt also **unendlich viele Kombinationen** von $\varphi$ und $\psi$, die zur selben Rotationsmatrix führen. In der Praxis legt man deshalb einen der beiden Winkel willkürlich fest (z. B. $\psi = 0$ ) und berechnet den anderen daraus.
 
