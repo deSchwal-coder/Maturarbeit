@@ -85,4 +85,9 @@ Parallel zur **xz-Ebene**:
 $$H_{xz} = \begin{pmatrix}1&a_x&0\\\\0&1&0\\\\0&a_z&1\end{pmatrix}$$
  
 Ein Vektor wird **parallel zu einer Koordinatenebene** verschoben. Dreidimensionale Formen werden durch diese Transformation verzerrt, **doch ihr Volumen bleibt erhalten**. $a_x$, $a_y$ und $a_z$ sind die **Scherungsgrade**.
+
+### Translation
+
+$$T = \begin{pmatrix}1&0&0&t_x\\\\0&1&0&t_y\\\\0&0&1&t_z\\\\0&0&0&1\end{pmatrix}$$
  
+ Die x-, y- und z-Komponete des Vektors werden mit $t_x$, $t_y$ und $t_z$ addiert/subtrahiert.

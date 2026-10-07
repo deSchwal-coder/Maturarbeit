@@ -1,69 +1,105 @@
 # Source-code für die 3D-Simulation
-from quaternion import Quaternion
-from eulerwinkel import Eulerwinkel, elementarmatrix
-from landschaft import Landschaft, punkte, kanten, achsen, bildschirm
-from bildschirm import Bildschirmebene
+import konstante
+from mathematik import *
+from landschaft import *
+from bildschirm import Bildschirmflaeche
 import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.axes
+import pygame
 import sys
 
-bildschirm = Bildschirmebene(bildschirm[0], bildschirm[1], bildschirm[2], bildschirm[3][0], bildschirm[3][1], bildschirm[3][2])
-bildpunkte = []
-for p in punkte:
-    bildpunkte.append(bildschirm.bildpunkt(p))
-    print(bildschirm.bildpunkt(p))
-O = bildschirm.bildpunkt(achsen[0])
-X = bildschirm.bildpunkt(achsen[1])
-Y = bildschirm.bildpunkt(achsen[2])
-Z = bildschirm.bildpunkt(achsen[3])
+def gitter(display):
+    for x in range(7):
+        pygame.draw.line(display, konstante.grau, (0, x*konstante.skal), (600, x*konstante.skal), width=1)
+        pygame.draw.line(display, konstante.grau, (x*konstante.skal, 0), (x*konstante.skal, 600), width=1)
 
-plt.style.use("default")
-fig, ax = plt.subplots()
-fig.set_figwidth(6)
-fig.set_figheight(6)
+STEUERUNG_BILDSCHIRMFLAECHE = { # (Index des Bewegungsvektors, )
+    pygame.K_d: (0, +1), pygame.K_a: (0, -1),
+    pygame.K_w: (1, +1), pygame.K_s: (1, -1),
+    pygame.K_SPACE: (2, +1), pygame.K_LSHIFT: (2, -1),
+}
 
-# Löscht die Standard-keybindings von matplotlib
-fig.canvas.mpl_disconnect(fig.canvas.manager.key_press_handler_id)
+STEUERUNG_OBJEKT = {
+    pygame.K_l: (0, +1), pygame.K_j: (0, -1),
+    pygame.K_i: (1, +1), pygame.K_k: (1, -1),
+    pygame.K_u: (2, +1), pygame.K_h: (2, -1),
+}
 
-# Steuerung
-def klick(event):
-    sys.stdout.flush()
-    if event.key == 'w':
-        print("oben")
-    if event.key == 's':
-        print("unten")
-    if event.key == 'a':
-        print("links")
-    if event.key == 'd':
-        print("rechts")
-        print(bildschirm.M)
-    if event.key == 'left':
-        print("Drehung")
-    if event.key == 'right':
-        print("Drehung")
+def richtung_aus_tasten(key, steuerung, geschwindigkeit):
+    bewegung = np.zeros(3)
+    for taste, (achse, vorzeichen) in steuerung.items():
+        if key[taste]:
+            bewegung[achse] += vorzeichen
+    norm = np.linalg.norm(bewegung)
+    if norm > 0:
+        bewegung *= geschwindigkeit / norm
+    return bewegung
 
-cid = fig.canvas.mpl_connect("key_press_event", klick) # bindet die "klick"-Funktion mit dem Ereignis "key_press_event" von matplotlib
-ax.axline(xy1=O, xy2=X, slope=None, color='black')
-ax.axline(xy1=O, xy2=Y, color='black')
-ax.axline(xy1=O, xy2=Z, color='black')
+bildschirm_fl = Bildschirmflaeche(konstante.A, konstante.x, konstante.z, konstante.d, konstante.breite, konstante.hoehe)
+print(bildschirm_fl.M, bildschirm_fl.A)
+objekt = Objekt(flugzeug, np.array([2.5, 0.0, 0.0]), konstante.x, konstante.y, konstante.z)
+objekt2 = Objekt(wuerfel, np.array([0.5, 0.5, 0.5]), konstante.x, konstante.y, konstante.z)
+achsen = Objekt(koordinaten_achsen, np.array([0, 0, 0]), konstante.x, konstante.y, konstante.z)
 
-for x, y in kanten:
-    p1, p2 = bildpunkte[x], bildpunkte[y]
-    if p1 is None and p2 is None:
-        pass
-    elif p2 is None:
-        ax.plot(p1[0], p1[1])
-        print("p2 = None", p1, p2)
-    elif p1 is None:
-        ax.plot(p2[0], p2[1])
-        print("p1 = None", p1, p2)
-    else:
-        ax.plot([p1[0], p2[0]], [p1[1], p2[1]], '-o')
+modus = "quaternion"
+S = np.array([
+    [1, 0, 0, 1],
+    [0, 1, 0, 1],
+    [0, 0, 1, 1],
+    [0, 0, 0, 1]
+])
 
-ax.set_title("Landschaft")
-ax.set_xlim(-0.5, 0.5) # Setzt die x- und y-Grenzen für die matplotlib-Grafik
-ax.set_ylim(-0.5, 0.5)
-ax.grid(False)
+pygame.init()
 
-plt.show()
+display = pygame.display.set_mode((bildschirm_fl.breite * konstante.skal, bildschirm_fl.hoehe * konstante.skal))
+pygame.display.set_caption("Landschaft")
+
+clock = pygame.time.Clock()
+fps = 60
+run = True
+while run:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            run = False
+        
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_q:
+                bildschirm_fl.zurückstellen()
+    
+    key = pygame.key.get_pressed()
+    mouse = pygame.mouse.get_pressed()
+    print(bildschirm_fl.n)
+    
+    bildschirm_fl.bewegung = richtung_aus_tasten(key, STEUERUNG_BILDSCHIRMFLAECHE, konstante.geschw_b)
+        
+    if mouse[0]:
+        bildschirm_fl.rotieren(bildschirm_fl.v, np.pi/180, modus)
+    if mouse[2]:
+        bildschirm_fl.rotieren(bildschirm_fl.v, -np.pi/180, modus)
+    
+    objekt.bewegung = richtung_aus_tasten(key, STEUERUNG_OBJEKT, konstante.geschw_b)
+        
+    if key[pygame.K_2]:
+        objekt.rotieren(objekt.w, 2*np.pi/180, modus)
+    if key[pygame.K_1]:
+        objekt.rotieren(objekt.w, -2*np.pi/180, modus)
+    if key[pygame.K_4]:
+        objekt.rotieren(objekt.v, 2*np.pi/180, modus)
+    if key[pygame.K_3]:
+        objekt.rotieren(objekt.v, -2*np.pi/180, modus)
+    if key[pygame.K_6]:
+        objekt.rotieren(objekt.u, 2*np.pi/180, modus)
+    if key[pygame.K_5]:
+        objekt.rotieren(objekt.u, -2*np.pi/180, modus)
+    
+    bildschirm_fl.bewegen()
+    objekt.bewegen()
+    
+    display.fill((0, 0, 0))
+    gitter(display)
+    objekt.draw(display, bildschirm_fl, konstante.rot, 2)
+    achsen.draw(display, bildschirm_fl, konstante.weiss, 1)
+
+    pygame.display.flip()
+    clock.tick(fps)
+    
+pygame.quit()

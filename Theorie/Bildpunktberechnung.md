@@ -1,3 +1,5 @@
+# Herleitung der Bildpunktformel
+
 <img title="" src="Bilder\Bildschirmebene.png" alt="Bildschirmebene" width="600" style="zoom:300%;">
 
 *Bild selber in OneNote gezeichnet*
@@ -26,7 +28,7 @@
 
 Gleichung der Gerade $g$ mit Ortsvektor $\vec{OA}$ und Richtungsvektor $\vec{AP}$:
 
-$$\vec{r} = \vec{OA} + t \cdot \vec{AP}$$
+$$\vec{r} = \vec{OA} + t \cdot \vec{AP} \tag{1}$$
 
 $\vec{OA}$ und $\vec{AP}$ können durch $M$ ausgedrückt werden.
 
@@ -40,13 +42,13 @@ $$\Rightarrow \vec{r} = \vec{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + 
 
 Gleichung der Ebene, die durch $M$, $\vec{u}$ und $\vec{v}$ gespannt wird:
 
-$$\vec{r} = \vec{OM} + x \cdot \vec{u} + y \cdot \vec{v}$$
+$$\vec{r} = \vec{OM} + x \cdot \vec{u} + y \cdot \vec{v} \tag{2}$$
 
 Der Schnittpunkt der Geraden $g$ und der Ebene ist der Bildpunkt $B$:
 
 $$\vec{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP}) = \vec{OM} + x \cdot \vec{u} + y \cdot \vec{v}$$
 
-$$-d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP}) = x \cdot \vec{u} + y \cdot \vec{v}$$
+$$-d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP}) = x \cdot \vec{u} + y \cdot \vec{v} \tag{3}$$
 
 Nun multipliziert man beide Seiten der Gleichung skalar mit $\vec{n}$:
 
@@ -56,18 +58,18 @@ Diese Gleichung kann man vereinfachen, da $\vec{n} \cdot \vec{n} = 1$ ist und $\
 
 $$-d + t \cdot (d + \vec{MP} \cdot \vec{n}) = 0$$
 
-$$t = \frac{d}{d + \vec{MP} \cdot \vec{n}}$$
+$$\boxed{t = \frac{d}{d + \vec{MP} \cdot \vec{n}}} \tag{4}$$
 
 Dieser $t$-Wert kann man in die Geradengleichung einsetzen, um die Koordinaten des Bildpunkts $B$ zu bestimmen.
 
-Wir können auch die Werte von $x$ und $y$ berechnen, um die Koordinaten des Bildpunktes in der 2D-Ebene zu finden. Wir müssen dafür die Gleichung skalar mit $\vec{u}$ bzw. mit $\vec{v}$ multiplizieren:
+Wir können auch die Werte von $x$ und $y$ berechnen, um die Koordinaten des Bildpunktes in der 2D-Ebene zu finden. Wir müssen dafür die Gleichung $\text{(3)}$ skalar mit $\vec{u}$ bzw. mit $\vec{v}$ multiplizieren:
 
 $$-d \cdot \vec{n} \cdot \vec{u} + t \cdot (d \cdot \vec{n} \cdot \vec{u} + \vec{MP} \cdot \vec{u}) = x \cdot \vec{u} \cdot \vec{u} + y \cdot \vec{v} \cdot \vec{u}$$
 
-$$x = t \cdot \vec{MP} \cdot \vec{u}$$
+$$\boxed{x = t \cdot \vec{MP} \cdot \vec{u}} \tag{5}$$
 
 <br>
 
 $$-d \cdot \vec{n} \cdot \vec{v} + t \cdot (d \cdot \vec{n} \cdot \vec{v} + \vec{MP} \cdot \vec{v}) = x \cdot \vec{u} \cdot \vec{v} + y \cdot \vec{v} \cdot \vec{v}$$
 
-$$y = t \cdot \vec{MP} \cdot \vec{v}$$
+$$\boxed{y = t \cdot \vec{MP} \cdot \vec{v}} \tag{6}$$
