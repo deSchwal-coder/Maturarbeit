@@ -223,8 +223,8 @@ Die Gesamtrotation wird also durch die Quaternion $q = q_2 \cdot q_1$ beschriebe
 
 Für eine beliebige Quaternion $q = w + xi + yj + zk$ ist die zugehörige Rotationsmatrix:
 
-$$R = \begin{pmatrix} w^2 + x^2 - y^2 - z^2 & 2(xy - wz) & 2(xz + wy) \\ 2(xy + wz) & w^2 - x^2 + y^2 - z^2 & 2(yz - wx) \\ 2(xz - wy) & 2(yz + wx) & w^2 - x^2 - y^2 + z^2 \end{pmatrix}$$
+$$R = \begin{pmatrix} w^2 + x^2 - y^2 - z^2 & 2(xy - wz) & 2(xz + wy) \\\\ 2(xy + wz) & w^2 - x^2 + y^2 - z^2 & 2(yz - wx) \\\\ 2(xz - wy) & 2(yz + wx) & w^2 - x^2 - y^2 + z^2 \end{pmatrix}$$
 
 Wenn $q$ eine Einheitsquaternion ist, sodass $w^2 + x^2 + y^2 + z^2 = 1$ , lassen sich die Hauptdiagonalelemente der Matrix vereinfachen:
 
-$$R = \begin{pmatrix} 1-2(y^2+z^2) & 2(xy - wz) & 2(xz + wy) \\ 2(xy + wz) & 1-2(x^2+z^2) & 2(yz - wx) \\ 2(xz - wy) & 2(yz + wx) & 1-2(x^2+y^2) \end{pmatrix}$$
+$$R = \begin{pmatrix} 1-2(y^2+z^2) & 2(xy - wz) & 2(xz + wy) \\\\ 2(xy + wz) & 1-2(x^2+z^2) & 2(yz - wx) \\\\ 2(xz - wy) & 2(yz + wx) & 1-2(x^2+y^2) \end{pmatrix}$$
