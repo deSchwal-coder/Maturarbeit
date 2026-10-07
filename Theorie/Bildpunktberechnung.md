@@ -26,39 +26,39 @@
 
 <br>
 
-Gleichung der Gerade $g$ mit Ortsvektor $\vec{OA}$ und Richtungsvektor $\vec{AP}$:
+Gleichung der Gerade $g$ mit Ortsvektor $\overrightarrow{OA}$ und Richtungsvektor $\overrightarrow{AP}$:
 
-$$\vec{r} = \vec{OA} + t \cdot \vec{AP} \tag{1}$$
+$${\vec{r} = \overrightarrow{OA} + t \cdot \overrightarrow{AP}} \tag{1}$$
 
 $\vec{OA}$ und $\vec{AP}$ können durch $M$ ausgedrückt werden.
 
-$$\vec{OA} = \vec{OM} - d \cdot \vec{n}$$
+$$\vec{OA} = \overrightarrow{OM} - d \cdot \vec{n}$$
 
-$$\vec{AP} = d \cdot \vec{n} + \vec{MP}$$
+$$\vec{AP} = d \cdot \vec{n} + \overrightarrow{MP}$$
 
-$$\Rightarrow \vec{r} = \vec{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP})$$
+$$\Rightarrow \vec{r} = \overrightarrow{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \overrightarrow{MP})$$
 
 <br>
 
 Gleichung der Ebene, die durch $M$, $\vec{u}$ und $\vec{v}$ gespannt wird:
 
-$$\vec{r} = \vec{OM} + x \cdot \vec{u} + y \cdot \vec{v} \tag{2}$$
+$$\boxed{\vec{r} = \overrightarrow{OM} + x \cdot \vec{u} + y \cdot \vec{v}} \tag{2}$$
 
 Der Schnittpunkt der Geraden $g$ und der Ebene ist der Bildpunkt $B$:
 
-$$\vec{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP}) = \vec{OM} + x \cdot \vec{u} + y \cdot \vec{v}$$
+$$\overrightarrow{OM} - d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \overrightarrow{MP}) = \overrightarrow{OM} + x \cdot \vec{u} + y \cdot \vec{v}$$
 
-$$-d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \vec{MP}) = x \cdot \vec{u} + y \cdot \vec{v} \tag{3}$$
+$$\boxed{-d \cdot \vec{n} + t \cdot (d \cdot \vec{n} + \overrightarrow{MP}) = x \cdot \vec{u} + y \cdot \vec{v}} \tag{3}$$
 
 Nun multipliziert man beide Seiten der Gleichung skalar mit $\vec{n}$:
 
-$$-d \cdot \vec{n} \cdot \vec{n} + t \cdot (d \cdot \vec{n} \cdot \vec{n} + \vec{MP} \cdot \vec{n}) = x \cdot \vec{u} \cdot \vec{n} + y \cdot \vec{v} \cdot \vec{n}$$
+$$-d \cdot \vec{n} \cdot \vec{n} + t \cdot (d \cdot \vec{n} \cdot \vec{n} + \overrightarrow{MP} \cdot \vec{n}) = x \cdot \vec{u} \cdot \vec{n} + y \cdot \vec{v} \cdot \vec{n}$$
 
 Diese Gleichung kann man vereinfachen, da $\vec{n} \cdot \vec{n} = 1$ ist und $\vec{n}$ senkrecht zu $\vec{v}$ und $\vec{u}$ steht.
 
-$$-d + t \cdot (d + \vec{MP} \cdot \vec{n}) = 0$$
+$$-d + t \cdot (d + \overrightarrow{MP} \cdot \vec{n}) = 0$$
 
-$$\boxed{t = \frac{d}{d + \vec{MP} \cdot \vec{n}}} \tag{4}$$
+$$\boxed{t = \frac{d}{d + \overrightarrow{MP} \cdot \vec{n}}} \tag{4}$$
 
 Dieser $t$-Wert kann man in die Geradengleichung einsetzen, um die Koordinaten des Bildpunkts $B$ zu bestimmen.
 
@@ -66,10 +66,10 @@ Wir können auch die Werte von $x$ und $y$ berechnen, um die Koordinaten des Bil
 
 $$-d \cdot \vec{n} \cdot \vec{u} + t \cdot (d \cdot \vec{n} \cdot \vec{u} + \vec{MP} \cdot \vec{u}) = x \cdot \vec{u} \cdot \vec{u} + y \cdot \vec{v} \cdot \vec{u}$$
 
-$$\boxed{x = t \cdot \vec{MP} \cdot \vec{u}} \tag{5}$$
+$$\boxed{x = t \cdot \overrightarrow{MP} \cdot \vec{u}} \tag{5}$$
 
 <br>
 
-$$-d \cdot \vec{n} \cdot \vec{v} + t \cdot (d \cdot \vec{n} \cdot \vec{v} + \vec{MP} \cdot \vec{v}) = x \cdot \vec{u} \cdot \vec{v} + y \cdot \vec{v} \cdot \vec{v}$$
+$$-d \cdot \vec{n} \cdot \vec{v} + t \cdot (d \cdot \vec{n} \cdot \vec{v} + \overrightarrow{MP} \cdot \vec{v}) = x \cdot \vec{u} \cdot \vec{v} + y \cdot \vec{v} \cdot \vec{v}$$
 
-$$\boxed{y = t \cdot \vec{MP} \cdot \vec{v}} \tag{6}$$
+$$\boxed{y = t \cdot \overrightarrow{MP} \cdot \vec{v}} \tag{6}$$
