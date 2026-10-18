@@ -30,6 +30,11 @@ Dabei muss ich auf die folgenden Bedingungen achten:
 
 - Eine weitere Python-Bibliothek, die verwendet wird (hauptsächlich um die Daten der Vektoren und Matrizen zu speichern) ist **numpy**.
 
+- Was wird untersucht?
+  - Effizienz von den unterschiedlichen Rechnungsarten (z.B nur mit Quaternionen rechnen oder diese zuerst in 3x3-Matrizen umzuwandeln) bestimmen und vergleichen
+  - Gimbal Lock: In welchen Situationen wird das probelmatisch?
+  - 
+
 ## Ordnerstruktur
 
 - *`Theorie`*: beinhaltet Notitzen und zusätzliche Dateien zu allen **theoretischen Grundlagen**

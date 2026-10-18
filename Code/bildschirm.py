@@ -1,5 +1,4 @@
 import konstante
-from landschaft import Objekt
 from mathematik import *
 import numpy as np
 
@@ -30,6 +29,9 @@ class Bildschirmflaeche:
     @property
     def M(self): # Mittelpunkt der Bildschirmfläche
         return self.A + self.n*self.d
+    @M.setter
+    def M(self, M):
+        return M
     
     @property
     def orientation(self):
@@ -44,8 +46,8 @@ class Bildschirmflaeche:
         
         t = self.d / (self.d + np.dot(M_P, self.n))
         x, y = t * np.dot(M_P, self.u), t * np.dot(M_P, self.v)
-        if abs(x) > self.breite / 2 or abs(y) > self.hoehe / 2: # Wenn der Bildpunkt ausserhalb der Bildschrimgrenzen liegt
-            return None
+        # if abs(x) > self.breite / 2 or abs(y) > self.hoehe / 2:  Wenn der Bildpunkt ausserhalb der Bildschrimgrenzen liegt
+            # return None
 
         return np.array([x, y])
     
@@ -60,9 +62,9 @@ class Bildschirmflaeche:
             self.n = R @ self.n
         elif type == "quaternion":
             q = get_quat(achse, winkel)
-            self.u = ((q * vec2quat(self.u)) * q.konj).vektor()
-            self.v = ((q * vec2quat(self.v)) * q.konj).vektor()
-            self.n = ((q * vec2quat(self.n)) * q.konj).vektor()
+            self.u = ((q * vec2quat(self.u)) * q.konj).vektorteil
+            self.v = ((q * vec2quat(self.v)) * q.konj).vektorteil
+            self.n = ((q * vec2quat(self.n)) * q.konj).vektorteil
     
     def convert(self, punkt):
         # wandelt die Bildschirmkoordinaten (Ursprung in der Mitte) in pygame-Koordinaten um

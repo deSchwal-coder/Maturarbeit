@@ -1,18 +1,14 @@
 # Source-code für die 3D-Simulation
 import konstante
 from mathematik import *
-from landschaft import *
+from objekt import *
 from bildschirm import Bildschirmflaeche
+from text import Text
 import numpy as np
 import pygame
 import sys
 
-def gitter(display):
-    for x in range(7):
-        pygame.draw.line(display, konstante.grau, (0, x*konstante.skal), (600, x*konstante.skal), width=1)
-        pygame.draw.line(display, konstante.grau, (x*konstante.skal, 0), (x*konstante.skal, 600), width=1)
-
-STEUERUNG_BILDSCHIRMFLAECHE = { # (Index des Bewegungsvektors, )
+STEUERUNG_BILDSCHIRMFLAECHE = { # (Index des Bewegungsvektors, Vorzeichen)
     pygame.K_d: (0, +1), pygame.K_a: (0, -1),
     pygame.K_w: (1, +1), pygame.K_s: (1, -1),
     pygame.K_SPACE: (2, +1), pygame.K_LSHIFT: (2, -1),
@@ -34,11 +30,13 @@ def richtung_aus_tasten(key, steuerung, geschwindigkeit):
         bewegung *= geschwindigkeit / norm
     return bewegung
 
-bildschirm_fl = Bildschirmflaeche(konstante.A, konstante.x, konstante.z, konstante.d, konstante.breite, konstante.hoehe)
-print(bildschirm_fl.M, bildschirm_fl.A)
-objekt = Objekt(flugzeug, np.array([2.5, 0.0, 0.0]), konstante.x, konstante.y, konstante.z)
-objekt2 = Objekt(wuerfel, np.array([0.5, 0.5, 0.5]), konstante.x, konstante.y, konstante.z)
-achsen = Objekt(koordinaten_achsen, np.array([0, 0, 0]), konstante.x, konstante.y, konstante.z)
+bildschirm_fl = Bildschirmflaeche(konstante.A, konstante.e_1, konstante.e_3, konstante.d, konstante.breite, konstante.hoehe)
+
+flugzeug1 = Objekt(flugzeug1_form, konstante.e_1, konstante.e_2, konstante.e_3)
+flugzeug2 = Objekt(flugzeug2_form, konstante.e_1, konstante.e_2, konstante.e_3)
+print(flugzeug1.orientation)
+gitter = Gitter(10, 5)
+print(flugzeug2.orientation)
 
 modus = "quaternion"
 S = np.array([
@@ -53,6 +51,12 @@ pygame.init()
 display = pygame.display.set_mode((bildschirm_fl.breite * konstante.skal, bildschirm_fl.hoehe * konstante.skal))
 pygame.display.set_caption("Landschaft")
 
+texte = [Text(None, konstante.schriftgroesse, konstante.rot, konstante.text_pos[0], str(flugzeug1.roll_nick_gier)),
+         Text(None, konstante.schriftgroesse, konstante.rot, konstante.text_pos[1], str(flugzeug1.quaternion)),
+         Text(None, konstante.schriftgroesse, konstante.blau, konstante.text_pos[2], str(flugzeug2.roll_nick_gier)),
+         Text(None, konstante.schriftgroesse, konstante.blau, konstante.text_pos[3], str(flugzeug2.quaternion)),
+         ]
+
 clock = pygame.time.Clock()
 fps = 60
 run = True
@@ -64,40 +68,63 @@ while run:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_q:
                 bildschirm_fl.zurückstellen()
+            
+            if event.key == pygame.K_r:
+                flugzeug1.zurückstellen()
+
+            if event.key == pygame.K_0:
+                flugzeug1.orientation = Eulerwinkel("zyx", (0, 90.0000, 0)).euler2mat()
+                print(flugzeug1.orientation)
+    
+    print(fps)
+    
+    gierwinkel = 0
+    nickwinkel = 0
+    rollwinkel = 0
     
     key = pygame.key.get_pressed()
     mouse = pygame.mouse.get_pressed()
-    print(bildschirm_fl.n)
     
     bildschirm_fl.bewegung = richtung_aus_tasten(key, STEUERUNG_BILDSCHIRMFLAECHE, konstante.geschw_b)
+    
+    flugzeug1.bewegung = richtung_aus_tasten(key, STEUERUNG_OBJEKT, konstante.geschw_b)
+    
+    bildschirm_fl.bewegen()
+    flugzeug1.bewegen()
         
     if mouse[0]:
         bildschirm_fl.rotieren(bildschirm_fl.v, np.pi/180, modus)
     if mouse[2]:
         bildschirm_fl.rotieren(bildschirm_fl.v, -np.pi/180, modus)
-    
-    objekt.bewegung = richtung_aus_tasten(key, STEUERUNG_OBJEKT, konstante.geschw_b)
         
     if key[pygame.K_2]:
-        objekt.rotieren(objekt.w, 2*np.pi/180, modus)
+        gierwinkel = konstante.rot_o
     if key[pygame.K_1]:
-        objekt.rotieren(objekt.w, -2*np.pi/180, modus)
+        gierwinkel = -konstante.rot_o
     if key[pygame.K_4]:
-        objekt.rotieren(objekt.v, 2*np.pi/180, modus)
+        nickwinkel = konstante.rot_o
     if key[pygame.K_3]:
-        objekt.rotieren(objekt.v, -2*np.pi/180, modus)
+        nickwinkel = -konstante.rot_o
     if key[pygame.K_6]:
-        objekt.rotieren(objekt.u, 2*np.pi/180, modus)
+        rollwinkel = konstante.rot_o
     if key[pygame.K_5]:
-        objekt.rotieren(objekt.u, -2*np.pi/180, modus)
+        rollwinkel = -konstante.rot_o
     
-    bildschirm_fl.bewegen()
-    objekt.bewegen()
+    flugzeug1.rotieren_matrix(Eulerwinkel("zyx", (gierwinkel, nickwinkel, rollwinkel), True).euler2mat())
+    
+    flugzeug2.orientation = flugzeug1.roll_nick_gier.euler2mat()
+    
+    texte[0].update(str(flugzeug1.roll_nick_gier))
+    texte[1].update(str(flugzeug1.quaternion))
+    texte[2].update(str(flugzeug2.roll_nick_gier))
+    texte[3].update(str(flugzeug2.quaternion))
     
     display.fill((0, 0, 0))
-    gitter(display)
-    objekt.draw(display, bildschirm_fl, konstante.rot, 2)
-    achsen.draw(display, bildschirm_fl, konstante.weiss, 1)
+    flugzeug1.draw(display, bildschirm_fl, konstante.rot, 2)
+    flugzeug2.draw(display, bildschirm_fl, konstante.blau, 2)
+    gitter.draw(display, bildschirm_fl, konstante.weiss, 1)
+    for text in texte:
+        text.draw(display)
 
     pygame.display.flip()
     clock.tick(fps)

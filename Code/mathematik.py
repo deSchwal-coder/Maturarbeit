@@ -9,6 +9,10 @@ class Quaternion:
         self.z = z
     
     @property
+    def vektor_4D(self):
+        return np.array([self.w, self.x, self.y, self.z])
+    
+    @property
     def konj(self):
         # konjugierte Quaternion
         return Quaternion(self.w, -self.x, -self.y, -self.z)
@@ -23,9 +27,13 @@ class Quaternion:
         # Inverse der Quaternion
         return self.konj / (self.betrag ** 2)
     
+    @property
+    def vektorteil(self):
+        return np.array([self.x, self.y, self.z])
+    
     def __str__(self):
         # fangt mit dem Wert von w an, wenn w NICHT 0 ist
-        output = f"{self.w} " if self.w != 0 else ""
+        output = f"{np.round(self.w, konstante.nks)} " if self.w != 0 else ""
         
         for val, unit in [(self.x, "i"), (self.y, "j"), (self.z, "k")]:
             if val > 0:
@@ -78,28 +86,39 @@ class Quaternion:
         # Division durch eine Quaternion
         return self * other.inv
     
-    def vektor(self):
-        return np.array([self.x, self.y, self.z])
-
+    def normieren(self):
+        b = self.betrag
+        self.w = self.w / b
+        self.x = self.x / b
+        self.y = self.y / b
+        self.z = self.z / b
+    
+    def quat2mat(self):
+        # wandelt die Quaternion in eine Rotationsmatrix um
+        return np.array([
+            [self.w**2 + self.x**2 - self.y**2 - self.z**2,     2*self.x*self.y - 2*self.w*self.z,           2*self.x*self.z + 2*self.w*self.y],
+            [2*self.x*self.y + 2*self.w*self.z,                 self.w**2 - self.x**2 + self.y**2 - self.z**2, 2*self.y*self.z - 2*self.w*self.x],
+            [2*self.x*self.z - 2*self.w*self.y,                 2*self.y*self.z + 2*self.w*self.x,           self.w**2 - self.x**2 - self.y**2 + self.z**2]
+        ])
 
 class Eulerwinkel:
     def __init__(self, reihenfolge: str, winkel: tuple, bogenmass: bool = False):
         self.achsen = {"x", "y", "z"}
-        reihenfolge = reihenfolge.lower()
+        self.reihenfolge = reihenfolge.lower()
         
-        if len(reihenfolge) != 3 or len(winkel) != 3:
+        if len(self.reihenfolge) != 3 or len(winkel) != 3:
             raise ValueError("'reihenfolge' und 'winkel' müssen beide je 3 Elemente haben!")
         
-        for achse in reihenfolge:
+        for achse in self.reihenfolge:
             if achse not in self.achsen:
                 raise ValueError("'reihenfolge' darf nur 'x', 'y' und 'z' erhalten!")
         
-        if reihenfolge[0] == reihenfolge[1] or reihenfolge[1] == reihenfolge[2]:
+        if self.reihenfolge[0] == self.reihenfolge[1] or self.reihenfolge[1] == self.reihenfolge[2]:
             raise ValueError("Aufeinanderfolgende Rotationsachsen dürfen NICHT identisch sein!")
         
         self.bogenmass = bogenmass
         
-        self.sequenz = [(reihenfolge[i], float(winkel[i])) for i in range(3)]
+        self.sequenz = [(self.reihenfolge[i], float(winkel[i])) for i in range(3)]
         
     @property
     def dreh1(self):
@@ -118,13 +137,34 @@ class Eulerwinkel:
             einheit = "rad"
         else:
             einheit = "°"
-            
-        return f"{self.sequenz[0][0]}: {self.sequenz[0][1]}{einheit}, {self.sequenz[1][0]}: {self.sequenz[1][1]}{einheit}, {self.sequenz[2][0]}: {self.sequenz[2][1]}{einheit}"
+
+        if self.reihenfolge == "zyx":
+            return f"ψ: {np.round(self.dreh1[1], konstante.nks)}, θ: {np.round(self.dreh2[1], konstante.nks)}, φ: {np.round(self.dreh3[1], konstante.nks)}"
+        return f"{self.sequenz[0][0]}: {np.round(self.sequenz[0][1], konstante.nks)}{einheit}, {self.sequenz[1][0]}: {self.sequenz[1][1]}{einheit}, {self.sequenz[2][0]}: {self.sequenz[2][1]}{einheit}"
     
     def __eq__(self, other):
         if not isinstance(other, Eulerwinkel):
             return NotImplemented
-        return np.allclose(euler2mat(self), euler2mat(other))
+        return np.allclose(self.euler2mat, other.euler2mat)
+    
+    def euler2mat(self):
+        matrizen = []
+        for achse, winkel in self.sequenz:
+            if self.bogenmass:
+                w = winkel
+            else:
+                w = np.radians(winkel)
+            
+            if achse == "x":
+                m = rotationsmatrix(np.array([1, 0, 0]), w)
+            elif achse == "y":
+                m = rotationsmatrix(np.array([0, 1, 0]), w)
+            else:
+                m = rotationsmatrix(np.array([0, 0, 1]), w)
+            matrizen.append(m)
+            
+        matrix = matrizen[0] @ matrizen[1] @ matrizen[2]
+        return np.round(matrix, 15)
 
 
 def rotationsmatrix(achse: np.array, winkel_rad: float): 
@@ -139,16 +179,8 @@ def rotationsmatrix(achse: np.array, winkel_rad: float):
         [-achse[1], achse[0], 0]])
     
     # Rodrigues-Formel
-    R = konstante.E + s * K + (1 - c) * K @ K
-    return np.round(R, konstante.nks)
-
-def quat2mat(q: Quaternion):
-    # wandelt eine Quaternion in eine Rotationsmatrix um
-    return np.array([
-        [q.w**2 + q.x**2 - q.y**2 - q.z**2,     2*q.x*q.y - 2*q.w*q.z,           2*q.x*q.z + 2*q.w*q.y],
-        [2*q.x*q.y + 2*q.w*q.z,                 q.w**2 - q.x**2 + q.y**2 - q.z**2, 2*q.y*q.z - 2*q.w*q.x],
-        [2*q.x*q.z - 2*q.w*q.y,                 2*q.y*q.z + 2*q.w*q.x,           q.w**2 - q.x**2 - q.y**2 + q.z**2]
-    ])
+    R = np.eye(3) + s * K + (1 - c) * K @ K
+    return R
     
 def mat2quat(matrix: np.array):
     # wandelt eine Rotationsmatrix in eine Quaternion um
@@ -185,27 +217,27 @@ def vec2quat(vektor: np.array):
 def get_quat(achse: np.array, winkel: float): # Gibt die Quaternion für eine Rotation um eine bestimmte Achse und um einen bestimmten Winkel
     return Quaternion(np.cos(winkel/2), np.sin(winkel/2)*achse[0], np.sin(winkel/2)*achse[1], np.sin(winkel/2)*achse[2])
 
-def euler2mat(eulerwinkel: Eulerwinkel):
-    matrizen = []
-    for achse, winkel in eulerwinkel.sequenz:
-        if eulerwinkel.bogenmass:
-            w = winkel
-        else:
-            w = np.radians(winkel)
+def mat2euler(matrix: np.array, reihenfolge: str, eps=1e-12):
+    if reihenfolge == "zyx":
         
-        if achse == "x":
-            m = rotationsmatrix(np.array([1, 0, 0]), w)
-        elif achse == "y":
-            m = rotationsmatrix(np.array([0, 1, 0]), w)
-        else:
-            m = rotationsmatrix(np.array([0, 0, 1]), w)
-        matrizen.append(m)
+        dreh2 = np.degrees(-np.arcsin(np.clip(matrix[2][0], -1.0, 1.0))) # np.clip wird verwendet, damit der Arkussinus nur Werte im Bereich [-1, 1] berechnen muss
+        
+        if np.clip(matrix[2][0], -1.0, 1.0) < 1 - eps: # Normalfall
+            dreh1 = np.degrees(np.atan2(matrix[1][0], matrix[0][0]))
+            dreh3 = np.degrees(np.atan2(matrix[2][1], matrix[2][2]))
+        else: # Gimbal Lock: Ein Winkel wird auf 0 gesetzt und der andere wird neuberechnet
+            dreh1 = 0
+            dreh3 = np.atan2(-matrix[1][2], matrix[1][1])
     
-    matrix = matrizen[0] @ matrizen[1] @ matrizen[2]
-    return matrix
+    elif reihenfolge == "xyz":
+        dreh1 = np.degrees(-np.atan2(matrix[1][2], matrix[2][2]))
+        dreh2 = np.degrees(np.asin(matrix[0][2]))
+        dreh3 = np.degrees(-np.atan2(matrix[0][1], matrix[0][0]))
+    
+    elif reihenfolge == "xzy":
+        dreh1 = np.degrees(np.atan2(matrix[2][1], matrix[1][1]))
+        dreh2 = np.degrees(-np.asin(matrix[0][1]))
+        dreh3 = np.degrees(np.atan2(matrix[0][2], matrix[0][0]))
+    
+    return Eulerwinkel(reihenfolge, (dreh1, dreh2, dreh3))
 
-def mat2euler(matrix: np.array, reihenfolge: str):
-    z = np.degrees(np.atan2(matrix[1][0], matrix[0][0]))
-    y = np.degrees(-np.asin(matrix[2][0]))
-    x = np.degrees(np.atan2(matrix[2][1], matrix[2][2]))
-    return Eulerwinkel("zyx", (z, y, x))

@@ -32,10 +32,6 @@ Streng genommen wird zwischen zwei Arten von Drehfolgen unterschieden:
 
 - **Tait-Bryan-Winkel:** alle drei Achsen sind verschieden (z. B. 1-2-3, 3-2-1, ...)
 
-<img title="" src="Bilder\global_vs_lokal.png" alt="globales und lokales Koordinatensystem" width="300" style="zoom:150%;">
-
-*Bild selber in Canva erstellt*
-
 ## Roll-Nick-Gier-Winkel (beschreibt die Ausrichtung eines Flugzeugs)
 
 <img title="" src="Bilder\Roll_Nick_Gier.png" alt="Roll_Nick_Gier" width="300" style="zoom:150%;">

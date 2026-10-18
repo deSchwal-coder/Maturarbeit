@@ -1,4 +1,4 @@
-# Herleitung der Bildpunktformel
+# Bildschirm
 
 <img title="" src="Bilder\Bildschirmebene.png" alt="Bildschirmebene" width="600" style="zoom:300%;">
 
@@ -25,6 +25,8 @@
 **$B$: Bildpunkt von $P$**
 
 <br>
+
+## Herleitung der Bildpunktformel
 
 Gleichung der Gerade $g$ mit Ortsvektor $\overrightarrow{OA}$ und Richtungsvektor $\overrightarrow{AP}$:
 
@@ -73,3 +75,7 @@ $$\boxed{x = t \cdot \overrightarrow{MP} \cdot \vec{u}} \tag{5}$$
 $$-d \cdot \vec{n} \cdot \vec{v} + t \cdot (d \cdot \vec{n} \cdot \vec{v} + \overrightarrow{MP} \cdot \vec{v}) = x \cdot \vec{u} \cdot \vec{v} + y \cdot \vec{v} \cdot \vec{v}$$
 
 $$\boxed{y = t \cdot \overrightarrow{MP} \cdot \vec{v}} \tag{6}$$
+
+## Orientierung des Bildschirms im 3D-Raum
+
+...
